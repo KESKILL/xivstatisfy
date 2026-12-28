@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF14 Stats, l'appli de fans pour Final Fantasy XIV</title>
+<meta name="description" content="Collections, jobs, objets, chasse et guides en français pour ton personnage de Final Fantasy XIV. Gratuite, pour Windows.">
+<meta property="og:title" content="FF14 Stats"><meta property="og:description" content="Suis ton personnage de Final Fantasy XIV : collections, jobs, objets, chasse et guides en français.">
+<meta property="og:image" content="https://keskill.github.io/ff14-stats/images/apercu.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root { --bg: #0f1420; --panel: #182033; --line: #2b3550; --text: #e8ebf3; --muted: #a3adc4; --gold: #d9b25f; --title: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+* { box-sizing: border-box; } html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--gold); } img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.w { width: min(1180px, 100% - 40px); margin: auto; }
+header { padding: 64px 0 0; background: radial-gradient(900px 420px at 72% 0, #2a3357 0, transparent 70%); }
+.brand { display: flex; align-items: center; gap: 14px; } .brand img { width: 54px; border: 0; }
+h1, h2 { font-family: var(--title); line-height: 1.15; text-wrap: balance; } h1 { font-size: clamp(36px, 6vw, 60px); margin: 0; }
+.lead { font-size: clamp(18px, 2.4vw, 22px); max-width: 36em; margin: 18px 0 26px; color: var(--text); }
+.go { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 44px; }
+.btn { background: var(--gold); color: #17130a; font-weight: 600; text-decoration: none; padding: 13px 24px; border-radius: 10px; } .btn:hover { background: #e8c67a; }
+:focus-visible { outline: 3px solid #7fc4ff; outline-offset: 3px; } .muted { color: var(--muted); }
+.f { display: grid; grid-template-columns: 5fr 8fr; gap: 44px; align-items: center; padding: 46px 0; } .f:nth-child(even) > div { order: 2; }
+.f h2 { font-size: clamp(25px, 3.2vw, 34px); margin: 0 0 12px; } .f p { margin: 0; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 30px clamp(20px, 4vw, 44px); margin: 40px 0; } .box h2 { margin: 0 0 12px; font-size: 28px; }
+ul.also { columns: 3 230px; column-gap: 34px; padding-left: 20px; margin: 0; } .also li { break-inside: avoid; margin-bottom: 6px; } li::marker { color: var(--gold); }
+footer { border-top: 1px solid var(--line); padding: 28px 0 46px; margin-top: 40px; font-size: 15px; }
+@media (max-width: 800px) { header { padding-top: 38px; } .f { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 0; } .f:nth-child(even) > div { order: 0; } }
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="brand"><img src="icon.svg" alt=""><h1>FF14 Stats</h1></div>
+  <p class="lead">Ton personnage de Final Fantasy XIV, ce qu'il a débloqué et ce qu'il te reste à faire, dans une seule appli en français.</p>
+  <div class="go"><a class="btn" href="https://github.com/KESKILL/ff14-stats/releases/latest/download/FF14-Stats-Installation.exe">Télécharger pour Windows</a><a href="https://github.com/KESKILL/ff14-stats">Voir le code sur GitHub</a><span class="muted">Gratuit, 31 Mo, Windows 10 ou 11</span></div>
+  <img src="images/apercu.jpg" width="1280" height="800" alt="L'aperçu d'un personnage : portrait, niveau de joueur et collections">
+</div></header>
+<main class="w">
+  <div>
+    <section class="f"><div><h2>Tes collections, et comment les finir</h2><p>Montures, mascottes, hauts faits, reliques, coiffures, cartes Triple Triad. Tu vois ce que tu as, ce qui manque, et chaque objet explique comment l'obtenir.</p></div><img src="images/collections.jpg" width="1280" height="800" loading="lazy" alt="La collection de montures, avec celles déjà obtenues en couleur"></section>
+    <section class="f"><div><h2>Le bon équipement pour chaque job</h2><p>Le niveau et l'ilvl de ce que tu portes, les pièces à changer en premier, et les meilleurs ensembles pour chaque job, artisans et récolteurs compris.</p></div><img src="images/jobs.jpg" width="1280" height="800" loading="lazy" alt="L'équipement porté, avec le niveau d'objet de chaque pièce"></section>
+    <section class="f"><div><h2>N'importe quel objet du jeu</h2><p>Où l'acheter, contre quoi l'échanger, comment le fabriquer, et son prix au marché de ton serveur. Si le jeu est installé sur ton PC, tu vois aussi le modèle en 3D.</p></div><img src="images/objets.jpg" width="1280" height="800" loading="lazy" alt="La fiche d'une épée avec son niveau, son ilvl et son modèle 3D"></section>
+    <section class="f"><div><h2>La chasse sans chercher</h2><p>Les points d'apparition sur la carte, le prochain bon moment et les récompenses. Les cartes au trésor, les panoramas et les quêtes sont juste à côté.</p></div><img src="images/chasse.jpg" width="1280" height="800" loading="lazy" alt="Les points d'apparition d'un monstre recherché sur la carte"></section>
+    <section class="f"><div><h2>Des guides écrits en français</h2><p>Bien débuter, s'équiper au niveau 100, gagner des gils, faire une relique étape par étape.</p></div><img src="images/guides.jpg" width="1280" height="800" loading="lazy" alt="La liste des guides, rangés par thème"></section>
+    <section class="f"><div><h2>Eurêka, Bozja et Lunule</h2><p>Le guide, les minuteurs, les quêtes, les actions et les récompenses de chaque zone, avec les coordonnées.</p></div><img src="images/guide.jpg" width="1280" height="800" loading="lazy" alt="Le guide d'Eurêka"></section>
+    <section class="f"><div><h2>Un profil avec ton niveau de joueur</h2><p>Il monte avec tes jobs, tes collections et tes combats. Tu choisis les objets que tu veux mettre en avant.</p></div><img src="images/profil.jpg" width="1280" height="800" loading="lazy" alt="Un profil de joueur, avec son niveau et ses distinctions"></section>
+  </div>
+  <section class="box"><h2>Et aussi</h2><ul class="also"><li>Combats et scores FF Logs, avec ta propre clé</li><li>Strats et timelines des combats</li><li>Simulateur d'artisanat</li><li>Récolte et pêche en mer</li><li>Sous-marins et servants</li><li>Félicité insulaire</li><li>Exploration cosmique</li><li>Donjons sans fond</li><li>Mini cactpot et carnet de Khloé</li><li>Checklist de la semaine</li><li>Thèmes et couleurs au choix</li></ul></section>
+  <section class="box"><h2>À savoir avant d'installer</h2>
+    <p>Les modèles 3D ne sont pas livrés : l'appli les lit dans ton jeu, sans rien y changer. Sans le jeu, tout le reste marche.</p>
+    <p>Tes réglages et ta clé FF Logs restent sur ton PC. L'appli a besoin d'internet et de Microsoft Edge ou Chrome.</p>
+    <p>Le programme n'est pas signé : Windows peut afficher un avertissement « éditeur inconnu ».</p></section>
+</main>
+<footer><div class="w muted">Créée par <a href="https://fr.finalfantasyxiv.com/lodestone/character/62931311/">Cheeki Breeki [Lich]</a>. <a href="https://github.com/KESKILL/ff14-stats/blob/main/CREDITS.md">Crédits des données</a>.<br>FINAL FANTASY XIV © SQUARE ENIX. Projet de fans, sans but commercial, ni affilié à Square Enix ni approuvé par elle.</div></footer>
+</body>
+</html>

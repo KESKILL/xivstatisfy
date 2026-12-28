@@ -1,0 +1,11 @@
+{
+  "name": "ff14-stats",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stats FF14 : personnage, collections, jobs, FF Logs, strats",
+  "scripts": {
+    "start": "node server.js",
+    "update-strats": "node update-strats.js"
+  },
+  "engines": { "node": ">=18" }
+}

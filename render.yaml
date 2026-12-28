@@ -1,0 +1,15 @@
+# Configuration pour Render (render.com) : "New > Blueprint" et choisir ce dépôt.
+services:
+  - type: web
+    name: ff14-stats
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    envVars:
+      - key: HOSTED
+        value: "1"          # la clé FF Logs ne peut pas être réglée depuis la page
+      - key: FFLOGS_CLIENT_ID
+        sync: false         # à remplir dans le tableau de bord Render, jamais dans le code
+      - key: FFLOGS_CLIENT_SECRET
+        sync: false

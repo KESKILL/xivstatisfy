@@ -1,0 +1,17 @@
+# Contient ta clé FF Logs : ne jamais la publier
+config.json
+node_modules/
+.claude/
+minuteur-essai.txt
+# Quêtes relues dans les journaux d'ACT
+.quetes-act.json
+
+# Comptes, photos et événements des joueurs : jamais publiés avec le code
+data/
+erreurs.log
+# Réglages propres à ce PC
+occult.txt
+jeu.txt
+profil/
+*.log
+sortie/

@@ -1,0 +1,30 @@
+// Retire FF14 Stats. Ne supprime que les fichiers de l'appli, par leur nom ; les données ne partent que si on le demande.
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+static class Desinstaller {
+  [STAThread] static void Main(string[] a) {
+    string dir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\'), nom = "FF14 Stats"; bool silence = Array.IndexOf(a, "/silencieux") >= 0;
+    if (!File.Exists(Path.Combine(dir, "FF14 Stats.exe")) || !File.Exists(Path.Combine(dir, "server.js"))) return;
+    if (File.Exists(Path.Combine(dir, @"profil\lockfile"))) { if (!silence) MessageBox.Show("L'appli est ouverte. Ferme sa fenêtre, puis recommence.", nom); return; }
+    bool tout = false;
+    if (!silence) {
+      if (MessageBox.Show("Désinstaller FF14 Stats ?", nom, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+      tout = MessageBox.Show("Supprimer aussi tes données (réglages, notes, photos, clé FF Logs) ?\n\nC'est définitif. Réponds Non pour les garder.", nom, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+    }
+    foreach (var f in new[] { "server.js", "niveau.js", "social.js", "jeu3d.js", "package.json", "update-strats.js", "node.exe", "icone.ico", "FF14 Stats.exe", "CREDITS.md", "LICENCE-node.txt", "jeu.txt", "erreurs.log" }) Fichier(Path.Combine(dir, f));
+    Dossier(Path.Combine(dir, "public"));
+    if (tout) { foreach (var f in new[] { "config.json", "occult.txt", ".quetes-act.json" }) Fichier(Path.Combine(dir, f)); Dossier(Path.Combine(dir, "data")); Dossier(Path.Combine(dir, "profil")); }
+    // Les raccourcis et l'inscription dans Windows, seulement s'ils visent ce dossier
+    foreach (var s in new[] { Environment.SpecialFolder.DesktopDirectory, Environment.SpecialFolder.Programs }) try { var l = Path.Combine(Environment.GetFolderPath(s), nom + ".lnk"); if (File.Exists(l)) { dynamic sh = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")); string t = sh.CreateShortcut(l).TargetPath; if (string.Equals(t, Path.Combine(dir, "FF14 Stats.exe"), StringComparison.OrdinalIgnoreCase)) File.Delete(l); } } catch { }
+    const string u = @"Software\Microsoft\Windows\CurrentVersion\Uninstall"; try { using (var k = Registry.CurrentUser.OpenSubKey(u, true)) { string ou = null; using (var s = k.OpenSubKey("FF14Stats")) if (s != null) ou = s.GetValue("InstallLocation") as string; if (string.Equals(ou, dir, StringComparison.OrdinalIgnoreCase)) k.DeleteSubKeyTree("FF14Stats"); } } catch { }
+    if (!silence) MessageBox.Show(tout ? "FF14 Stats est désinstallée." : "FF14 Stats est désinstallée. Tes données sont gardées dans :\n" + dir, nom);
+    // Ce programme s'efface en dernier, puis le dossier s'il est vide
+    Process.Start(new ProcessStartInfo("cmd.exe", "/c ping -n 3 127.0.0.1 >nul & del \"" + Application.ExecutablePath + "\" & rd \"" + dir + "\"") { CreateNoWindow = true, UseShellExecute = false, WorkingDirectory = Path.GetTempPath() });
+  }
+  static void Fichier(string f) { try { File.Delete(f); } catch { } }
+  static void Dossier(string d) { try { if (Directory.Exists(d)) Directory.Delete(d, true); } catch { } }
+}

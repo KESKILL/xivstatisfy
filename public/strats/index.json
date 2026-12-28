@@ -1,0 +1,173 @@
+{
+ "updated": "2026-12-21T18:53:45.663Z",
+ "fights": [
+  {
+   "key": "ex1",
+   "dir": "70/ex1",
+   "title": "Worqor Lar Dor (Extreme)",
+   "abbr": "EX1",
+   "subtitle": "EX1 Patch 7.0"
+  },
+  {
+   "key": "ex2",
+   "dir": "70/ex2",
+   "title": "Everkeep (Extreme)",
+   "abbr": "EX2",
+   "subtitle": "EX2 Patch 7.0"
+  },
+  {
+   "key": "m1s",
+   "dir": "70/m1s",
+   "title": "AAC Light-Heavyweight M1 (Savage)",
+   "abbr": "M1S",
+   "subtitle": "M1S Patch 7.0"
+  },
+  {
+   "key": "m4s",
+   "dir": "70/m4s",
+   "title": "AAC Light-Heavyweight M4 (Savage)",
+   "abbr": "M4S",
+   "subtitle": "M4S Patch 7.0"
+  },
+  {
+   "key": "chaotic",
+   "dir": "71/chaotic",
+   "title": "The Cloud of Darkness (Chaotic)",
+   "abbr": "Chaotic",
+   "subtitle": "Patch 7.1"
+  },
+  {
+   "key": "ex3",
+   "dir": "71/ex3",
+   "title": "The Minstrel's Ballad: Sphene's Burden",
+   "abbr": "EX3",
+   "subtitle": "EX3 Patch 7.1"
+  },
+  {
+   "key": "ex4",
+   "dir": "72/ex4",
+   "title": "Recollection (Extreme)",
+   "abbr": "EX4",
+   "subtitle": "EX4 Patch 7.2"
+  },
+  {
+   "key": "m5s",
+   "dir": "72/m5s",
+   "title": "AAC Cruiserweight M1 (Savage)",
+   "abbr": "M5S",
+   "subtitle": "M5S Patch 7.2"
+  },
+  {
+   "key": "m6s",
+   "dir": "72/m6s",
+   "title": "AAC Cruiserweight M2 (Savage)",
+   "abbr": "M6S",
+   "subtitle": "M6S Patch 7.2"
+  },
+  {
+   "key": "m7s",
+   "dir": "72/m7s",
+   "title": "AAC Cruiserweight M3 (Savage)",
+   "abbr": "M7S",
+   "subtitle": "M7S Patch 7.2"
+  },
+  {
+   "key": "m8s",
+   "dir": "72/m8s",
+   "title": "AAC Cruiserweight M4 (Savage)",
+   "abbr": "M8S",
+   "subtitle": "M8S Patch 7.2"
+  },
+  {
+   "key": "ex5",
+   "dir": "73/ex5",
+   "title": "The Minstrel's Ballad: Necron's Embrace",
+   "abbr": "EX5",
+   "subtitle": "EX5 Patch 7.3"
+  },
+  {
+   "key": "ex6",
+   "dir": "73/ex6",
+   "title": "The Windward Wilds (Extreme)",
+   "abbr": "EX6",
+   "subtitle": "EX6 Patch 7.3"
+  },
+  {
+   "key": "ex7",
+   "dir": "74/ex7",
+   "title": "Hell on Rails (Extreme)",
+   "abbr": "EX7",
+   "subtitle": "EX7 Patch 7.4"
+  },
+  {
+   "key": "m10s",
+   "dir": "74/m10s",
+   "title": "AAC Heavyweight M2 (Savage)",
+   "abbr": "M10S",
+   "subtitle": "M10S Patch 7.4"
+  },
+  {
+   "key": "m11s",
+   "dir": "74/m11s",
+   "title": "AAC Heavyweight M3 (Savage)",
+   "abbr": "M11S",
+   "subtitle": "M11S Patch 7.4"
+  },
+  {
+   "key": "m12s",
+   "dir": "74/m12s",
+   "title": "AAC Heavyweight M4 (Savage)",
+   "abbr": "M12S",
+   "subtitle": "M12S Patch 7.4"
+  },
+  {
+   "key": "m9s",
+   "dir": "74/m9s",
+   "title": "AAC Heavyweight M1 (Savage)",
+   "abbr": "M9S",
+   "subtitle": "M9S Patch 7.4"
+  },
+  {
+   "key": "ex8",
+   "dir": "75/ex8",
+   "title": "The Unmaking (Extreme)",
+   "abbr": "EX8",
+   "subtitle": "EX8 Patch 7.5"
+  },
+  {
+   "key": "fru",
+   "dir": "ultimates/fru",
+   "title": "Futures Rewritten (Ultimate)",
+   "abbr": "FRU",
+   "subtitle": "FRU Patch 7.11"
+  },
+  {
+   "key": "tea",
+   "dir": "ultimates/tea",
+   "title": "The Epic of Alexander (Ultimate)",
+   "abbr": "TEA",
+   "subtitle": "TEA Patch 5.11"
+  },
+  {
+   "key": "ucob",
+   "dir": "ultimates/ucob",
+   "title": "The Unending Coil of Bahamut (Ultimate)",
+   "abbr": "UCOB",
+   "subtitle": "UCOB Patch 4.11"
+  },
+  {
+   "key": "umad",
+   "dir": "ultimates/umad",
+   "title": "Dancing Mad (Ultimate)",
+   "abbr": "Kefka",
+   "subtitle": "Kefka 7.51"
+  },
+  {
+   "key": "uwu",
+   "dir": "ultimates/uwu",
+   "title": "The Weapon's Refrain (Ultimate)",
+   "abbr": "UWU",
+   "subtitle": "UWU Patch 4.31"
+  }
+ ]
+}
