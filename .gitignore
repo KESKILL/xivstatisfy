@@ -7,7 +7,7 @@ minuteur-essai.txt
 .quetes-act.json
 
 # Comptes, photos et événements des joueurs : jamais publiés avec le code
-data/
+/data/
 erreurs.log
 # Réglages propres à ce PC
 occult.txt
