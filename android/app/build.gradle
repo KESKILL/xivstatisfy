@@ -1,0 +1,36 @@
+plugins { id "com.android.application" }
+
+def infos = new groovy.json.JsonSlurper().parse(file("../../package.json"))
+def n = infos.version.tokenize("-")[0].tokenize(".")*.toInteger()
+def essai = project.hasProperty("essai") // version pour le téléphone simulé des tests
+
+android {
+  namespace "fr.xivstatisfy"
+  compileSdk 34
+  ndkVersion "27.2.12479018"
+  defaultConfig {
+    applicationId "fr.xivstatisfy"
+    minSdk 24
+    targetSdk 34
+    versionName infos.version
+    versionCode n[0] * 10000 + n[1] * 100 + n[2]
+    buildConfigField "boolean", "ESSAI", essai.toString()
+    ndk { abiFilters(*(essai ? ["x86_64"] : ["arm64-v8a", "armeabi-v7a"])) }
+    externalNativeBuild { cmake { arguments "-DANDROID_STL=c++_shared" } }
+  }
+  buildFeatures { buildConfig true }
+  externalNativeBuild { cmake { path "src/main/cpp/CMakeLists.txt" } }
+  // libnode.so : Node.js pour Android, rangé là par la fabrication (voir .github/workflows/android.yml)
+  sourceSets { main { jniLibs.srcDirs = ["libnode/bin"] } }
+  signingConfigs {
+    appli {
+      if (System.getenv("CLE_FICHIER")) {
+        storeFile file(System.getenv("CLE_FICHIER")); storePassword System.getenv("CLE_MOT_DE_PASSE")
+        keyAlias "xivstatisfy"; keyPassword System.getenv("CLE_MOT_DE_PASSE")
+      }
+    }
+  }
+  buildTypes { release { minifyEnabled false; signingConfig System.getenv("CLE_FICHIER") ? signingConfigs.appli : signingConfigs.debug } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  packagingOptions { jniLibs { useLegacyPackaging true } }
+}

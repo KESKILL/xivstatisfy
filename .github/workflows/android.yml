@@ -1,0 +1,56 @@
+# Fabrique l'appli Android et l'essaie sur un téléphone simulé
+name: Android
+on:
+  push: { branches: [android] }
+  workflow_dispatch:
+permissions: { contents: read }
+env:
+  NODE_ZIP: https://github.com/nodejs-mobile/nodejs-mobile/releases/download/v18.20.4/nodejs-mobile-v18.20.4-android.zip
+  NODE_SHA: bd7321eaa1a7602fbe0bb87302df2d79d87835cf4363fbdd17c350dbb485c2af
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { quoi: [appli, essai] }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: 22 }
+      - name: Node.js pour Android
+        run: |
+          curl -sSfL -o node.zip "$NODE_ZIP"
+          echo "$NODE_SHA  node.zip" | sha256sum -c
+          mkdir -p android/app/libnode && unzip -q node.zip -d android/app/libnode && rm node.zip
+          ls android/app/libnode android/app/libnode/bin
+      - name: Fichiers de l'appli
+        run: |
+          mkdir -p android/app/src/main/assets
+          zip -qr9 android/app/src/main/assets/appli.zip server.js niveau.js social.js jeu3d.js package.json CREDITS.md public
+      - name: Outils Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
+      - name: Gradle
+        run: |
+          curl -sSfL -o g.zip https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+          echo "$(curl -sSfL https://services.gradle.org/distributions/gradle-8.10.2-bin.zip.sha256)  g.zip" | sha256sum -c
+          unzip -q g.zip -d "$RUNNER_TEMP" && rm g.zip
+      - name: Fabriquer
+        run: cd android && "$RUNNER_TEMP/gradle-8.10.2/bin/gradle" --no-daemon assembleRelease ${{ matrix.quoi == 'essai' && '-Pessai' || '' }} && ls -la app/build/outputs/apk/release
+      - name: Accélération du téléphone simulé
+        if: matrix.quoi == 'essai'
+        run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Essayer
+        if: matrix.quoi == 'essai'
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with: { api-level: 34, arch: x86_64, target: google_apis, profile: pixel_6, script: node android/essai.js }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ${{ matrix.quoi }}
+          path: |
+            essai/
+            android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: warn

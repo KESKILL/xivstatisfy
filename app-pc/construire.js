@@ -11,6 +11,7 @@ if (fs.existsSync(DEPOT)) for (const f of fs.readdirSync(DEPOT)) if (f !== ".git
 fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
 copie(SRC, DEPOT, [...APPLI, ".gitignore", "README.md", "CREDITS.md", "render.yaml", ...["Lanceur.cs", "Installateur.cs", "Desinstaller.cs", "outils.js", "installer.js", "construire.js", "LICENCE-node.txt"].map((f) => "app-pc/" + f)]);
 pages(SRC, DEPOT);
+for (const d of ["android", ".github"]) fs.cpSync(path.join(SRC, d), path.join(DEPOT, d), { recursive: true, filter: (f) => !/[\\/](build|\.gradle|libnode)$/.test(f) }); // appli Android, fabriquée par GitHub
 fs.cpSync(path.join(SRC, "docs"), path.join(DEPOT, "docs"), { recursive: true }); // la page de présentation et ses images
 // L'installateur est fait à partir du dépôt propre, jamais du dossier de travail
 copie(DEPOT, TMP, [...APPLI, "CREDITS.md"]); pages(DEPOT, TMP); fs.copyFileSync(path.join(DEPOT, "app-pc/LICENCE-node.txt"), path.join(TMP, "LICENCE-node.txt")); fs.copyFileSync(process.execPath, path.join(TMP, "node.exe"));

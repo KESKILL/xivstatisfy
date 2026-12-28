@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.18)
+project(xivstatisfy CXX)
+set(NODE ${CMAKE_SOURCE_DIR}/../../../libnode)
+add_library(pont SHARED pont.cpp)
+add_library(node SHARED IMPORTED)
+set_target_properties(node PROPERTIES IMPORTED_LOCATION ${NODE}/bin/${ANDROID_ABI}/libnode.so)
+target_include_directories(pont PRIVATE ${NODE}/include/node)
+target_link_libraries(pont node log)

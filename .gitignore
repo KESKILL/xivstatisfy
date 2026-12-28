@@ -15,3 +15,12 @@ jeu.txt
 profil/
 *.log
 sortie/
+
+# Fabrication Android
+android/.gradle/
+android/app/build/
+android/app/.cxx/
+android/app/libnode/
+android/app/src/main/assets/
+*.jks
+*.keystore

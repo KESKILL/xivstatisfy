@@ -95,6 +95,8 @@ function rtButtons() {
   document.getElementById("rtBar").classList.toggle("hidden", !navAt);
 }
 $rtBack.addEventListener("click", () => { if (!rtClose()) history.back(); });
+// Bouton retour du téléphone (appli Android) ; faux quand il n'y a plus rien derrière : l'appli passe à l'arrière-plan
+function phoneBack() { if (rtClose()) return true; if (navN < 1) return false; history.back(); return true; }
 $rtTop.addEventListener("click", () => rtScroller().scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 document.addEventListener("scroll", () => rtButtons(), { passive: true, capture: true });
 new MutationObserver(() => { if (!rtOpen()) { rtWin = null; rtStack = []; } rtButtons(); }).observe($modal, { attributes: true, attributeFilter: ["class"] });

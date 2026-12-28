@@ -1,0 +1,51 @@
+// Essai sur le téléphone simulé : installe l'appli, l'ouvre, choisit un personnage, visite des pages, puis teste le bouton retour
+const { execFileSync } = require("child_process"), fs = require("fs");
+const adb = (...a) => execFileSync("adb", a, { encoding: "utf8", maxBuffer: 1e8 });
+const dors = (s) => new Promise((r) => setTimeout(r, s * 1000)), PKG = "fr.xivstatisfy";
+const photo = (n) => fs.writeFileSync(`essai/${n}.png`, execFileSync("adb", ["exec-out", "screencap", "-p"], { maxBuffer: 1e8 }));
+let faux = 0; const test = (nom, ok, info = "") => { console.log(ok ? "OK    " : "ECHEC ", nom, info); if (!ok) faux++; };
+async function page() {
+  for (let i = 0; i < 40; i++) {
+    try {
+      const pid = adb("shell", "pidof", PKG).trim(); adb("forward", "tcp:9222", `localabstract:webview_devtools_remote_${pid}`);
+      const p = (await (await fetch("http://127.0.0.1:9222/json")).json()).find((x) => x.url.startsWith("http://localhost:8118/")); if (p) return p.webSocketDebuggerUrl;
+    } catch { /* pas encore ouverte */ }
+    await dors(1);
+  }
+  throw new Error("La page ne s'est pas ouverte");
+}
+async function js(code) {
+  const ws = new WebSocket(await page()); await new Promise((r, j) => { ws.onopen = r; ws.onerror = () => j(new Error("devtools")); });
+  try {
+    return await new Promise((r, j) => {
+      setTimeout(() => j(new Error("trop long : " + code.slice(0, 60))), 40000);
+      ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id !== 1) return; d.result.exceptionDetails ? j(new Error(JSON.stringify(d.result.exceptionDetails).slice(0, 400))) : r(d.result.result.value); };
+      ws.send(JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { expression: `(async()=>{${code}})()`, awaitPromise: true, returnByValue: true } }));
+    });
+  } finally { ws.close(); }
+}
+(async () => {
+  fs.mkdirSync("essai", { recursive: true });
+  try {
+    adb("install", "android/app/build/outputs/apk/release/app-release.apk"); adb("logcat", "-c");
+    const t = Date.now(); adb("shell", "am", "start", "-n", PKG + "/.MainActivity"); await page();
+    test("ouverture", true, Math.round((Date.now() - t) / 1000) + " s"); await dors(4); photo("1-accueil");
+    test("titre", await js("return document.title") === "XIVStatisfy");
+    await js(`selectChar("62931311"); for (let i = 0; i < 60 && state.char?.id != "62931311"; i++) await new Promise(r => setTimeout(r, 500));`);
+    test("personnage lu sur le Lodestone", (await js("return state.char?.name || ''")).length > 2); await dors(4); photo("2-apercu");
+    test("Live et 3D masqués", await js(`return !document.querySelector('[data-tab="live"]') && !ACT_GROUPS.some(([k]) => k === "modeles")`));
+    for (const v of ["tab:jobs", "tab:collections", "view:fights", "tab:guides", "tab:activities", "tool:hunt", "tool:market", "tab:settings"]) {
+      const o = await js(`guideGo(${JSON.stringify(v)}); await new Promise(r => setTimeout(r, 2000)); return [document.documentElement.scrollWidth - innerWidth, document.getElementById("app").innerText.length]`);
+      test(v, o[0] <= 0 && o[1] > 80, o.join(" / ")); photo("3-" + v.replace(":", "-"));
+    }
+    const n = await js("return navN"); adb("shell", "input", "keyevent", "4"); await dors(2);
+    test("bouton retour du téléphone", await js("return navN") < n);
+    await js("localStorage.setItem('essai', 'garde')"); await dors(3);
+    adb("shell", "am", "force-stop", PKG); await dors(1); adb("shell", "am", "start", "-n", PKG + "/.MainActivity"); await dors(5);
+    test("réglages gardés après fermeture", await js("return localStorage.getItem('essai')") === "garde"); photo("4-rouverte");
+    adb("shell", "input", "keyevent", "3"); await dors(2); adb("shell", "am", "start", "-n", PKG + "/.MainActivity"); await dors(2);
+    test("retour depuis l'arrière-plan", await js("return (await fetch('/manifest.webmanifest')).status") === 200);
+  } catch (e) { test("déroulé", false, e.message); try { photo("erreur"); } catch { /* rien */ } }
+  fs.writeFileSync("essai/journal.txt", adb("logcat", "-d", "-s", "XIVStatisfy:*", "AndroidRuntime:E", "DEBUG:*", "chromium:*"));
+  console.log(fs.readFileSync("essai/journal.txt", "utf8").slice(-5000)); process.exit(faux ? 1 : 0);
+})();

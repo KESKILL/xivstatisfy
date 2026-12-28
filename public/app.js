@@ -3885,6 +3885,8 @@ function openTeamcraft(query, type = "Item") {
 // Boutons 🔨 sur l'équipement porté
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-tc-item]"); if (b) openTeamcraft(b.dataset.tcItem); });
 /* ---------- Onglet Outils : les à-côtés du jeu, rangés par thème ---------- */
+// Dans l'appli Android : pas de jeu installé à côté, donc ni modèles 3D ni lecture d'ACT
+const PHONE = !!window.AppliAndroid;
 const ACT_GROUPS = [
   ["objets", "🔎 Tous les objets", [["objets", "🔎 Tous les objets"]]],
   ["explo", "⚔️ Exploration", [["tresor", "💎 Cartes au trésor"], ["hunt", "🎯 Chasse"], ["pano", "🏞️ Panoramas"], ["quetes", "❗ Quêtes"]]],
@@ -3893,7 +3895,7 @@ const ACT_GROUPS = [
   ["jeux", "🎲 Mini-jeux", [["khloe", "📔 Carnet de Khloé"], ["faux", "🦊 Touché-tourné"], ["cactpot", "🌵 Mini Cactpot"]]],
   ["modeles", "🧊 Modèles 3D", [["modeles", "🧊 Modèles 3D"]]],
   ["sites", "🔗 Sites utiles", [["sites", "🔗 Sites utiles"]]],
-];
+].filter(([k]) => !PHONE || k !== "modeles");
 const ACTIVITIES = ACT_GROUPS.flatMap(([, , pages]) => pages);
 // Sites pas refaits dans l'appli : simples liens. Les sites des outils refaits ont leur lien à côté de l'outil
 const ACT_LINKS = [
@@ -4199,10 +4201,12 @@ function exportBackup() {
     const key = localStorage.key(k);
     if (!BACKUP_SKIP.test(key)) data[key] = localStorage.getItem(key);
   }
-  const blob = new Blob([JSON.stringify({ app: "ff14-stats", v: 1, date: new Date().toISOString(), data }, null, 1)], { type: "application/json" });
+  const text = JSON.stringify({ app: "ff14-stats", v: 1, date: new Date().toISOString(), data }, null, 1), name = `xivstatisfy-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+  if (PHONE) return window.AppliAndroid.enregistrer(name, text);
+  const blob = new Blob([text], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `xivstatisfy-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

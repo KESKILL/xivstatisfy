@@ -1,7 +1,7 @@
 /* ---------- Navigation ----------
    Contenu et Outils ont chacun un accueil avec toutes leurs pages. Une page ouverte n'affiche plus les cartes : juste un bandeau avec
    le retour à l'accueil, un menu pour aller ailleurs, son nom et ses boutons. Le bouton retour marche partout. */
-const NAV_TABS = [["overview", "Aperçu"], ["jobs", "Jobs"], ["collections", "Collections"], ["logs", "Contenu"], ["guides", "Guides"], ["activities", "Outils"], ["friends", "Amis"], ["live", "Live"]];
+const NAV_TABS = [["overview", "Aperçu"], ["jobs", "Jobs"], ["collections", "Collections"], ["logs", "Contenu"], ["guides", "Guides"], ["activities", "Outils"], ["friends", "Amis"], ["live", "Live"]].filter(([k]) => !PHONE || k !== "live");
 const $tabs = document.getElementById("tabs");
 // Ouvrir un onglet montre sa page en cours ; seul un clic sur l'onglet (ou sur « ← ») montre son accueil
 let navTab = state.tab, navHub = false;
