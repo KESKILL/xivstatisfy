@@ -41,7 +41,7 @@ installé sur ton PC. L'installateur cherche le jeu tout seul, et tu peux choisi
 Il faut ta propre clé FF Logs, gratuite. L'appli explique comment la créer, dans Contenu. Elle reste sur ton PC.
 
 **Où sont mes données ?**
-Sur ton PC, dans le dossier de l'appli. Les amis, photos et événements demandent un serveur commun : voir [MISE-EN-LIGNE.md](MISE-EN-LIGNE.md).
+Sur ton PC, dans le dossier de l'appli. Les amis, photos et événements ne se partagent entre joueurs que si vous utilisez le même serveur.
 
 ## Lancer depuis le code
 
