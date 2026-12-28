@@ -1,4 +1,4 @@
-# Mettre FF14 Stats en ligne
+# Mettre XIVStatisfy en ligne
 
 Une fois en ligne, l'appli a une adresse en `https://…` que tu peux ouvrir sur ton téléphone
 (et l'installer sur l'écran d'accueil), sans laisser ton PC allumé.
@@ -36,7 +36,7 @@ l'adresse qu'avec des gens que tu connais.
 ## 1. Mettre le code sur GitHub
 
 1. Crée un compte sur <https://github.com> si tu n'en as pas.
-2. Crée un **nouveau dépôt privé** (bouton « New »), nom : `ff14-stats`.
+2. Crée un **nouveau dépôt privé** (bouton « New »), nom : `xivstatisfy`.
 3. Sur la page du dépôt, « uploading an existing file », puis glisse **tout le contenu du dossier sauf
    `config.json`, `minuteur-essai.txt` et le dossier `data`** (ta clé, un mot de passe et les comptes des joueurs : ils ne doivent jamais aller sur GitHub). Le fichier `.gitignore` le
    protège si tu utilises git ; en glisser-déposer, fais juste attention à ne pas le prendre.
@@ -45,10 +45,10 @@ l'adresse qu'avec des gens que tu connais.
 ## 2. Créer le service sur Render
 
 1. Crée un compte sur <https://render.com> (le plus simple : « Sign in with GitHub »).
-2. « New » → « Blueprint », choisis le dépôt `ff14-stats`. Render lit le fichier `render.yaml`.
+2. « New » → « Blueprint », choisis le dépôt `xivstatisfy`. Render lit le fichier `render.yaml`.
 3. Il te demande `FFLOGS_CLIENT_ID` et `FFLOGS_CLIENT_SECRET` : colle les valeurs de ton client FF Logs
    (sur <https://www.fflogs.com/api/clients/>). Tu peux aussi le faire plus tard dans « Environment ».
-4. « Apply ». Au bout d'une minute, Render affiche l'adresse : `https://ff14-stats-xxxx.onrender.com`.
+4. « Apply ». Au bout d'une minute, Render affiche l'adresse : `https://xivstatisfy-xxxx.onrender.com`.
 
 ## 3. Sur le téléphone
 

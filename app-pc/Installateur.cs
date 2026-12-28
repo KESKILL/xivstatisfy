@@ -1,4 +1,4 @@
-// Installateur de FF14 Stats. L'appli est rangée dans ce programme (contenu.zip) : rien n'est téléchargé.
+// Installateur de XIVStatisfy. L'appli est rangée dans ce programme (contenu.zip) : rien n'est téléchargé.
 // Les modèles 3D ne sont pas livrés : l'appli les lit dans le jeu installé sur le PC. Ici on cherche seulement où il est.
 using System;
 using System.Collections.Generic;
@@ -13,7 +13,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 static class Installateur {
-  const string NOM = "FF14 Stats", CLE = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\FF14Stats";
+  const string NOM = "XIVStatisfy", CLE = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\XIVStatisfy";
 
   /* ----- Où est le jeu ----- */
   static string Jeu(string d) { // accepte le dossier du jeu, ou un dossier juste au-dessus ou en dessous
@@ -41,7 +41,7 @@ static class Installateur {
 
   /* ----- Installation ----- */
   static bool Occupe(string d) { return File.Exists(Path.Combine(d, @"profil\lockfile")); }
-  static bool Nous(string d) { return File.Exists(Path.Combine(d, "FF14 Stats.exe")) && File.Exists(Path.Combine(d, "server.js")); }
+  static bool Nous(string d) { return File.Exists(Path.Combine(d, "XIVStatisfy.exe")) && File.Exists(Path.Combine(d, "server.js")); }
   // Un dossier qui contient déjà autre chose n'est jamais mélangé avec l'appli
   static string Cible(string d) { d = Path.GetFullPath(d.Trim().Trim('"')); return Directory.Exists(d) && !Nous(d) && Directory.GetFileSystemEntries(d).Length > 0 ? Path.Combine(d, NOM) : d; }
   static void Installer(string dir, string jeu, bool bureau, bool menu, bool inscrire, Action<int> avance) {
@@ -57,7 +57,7 @@ static class Installateur {
       }
     }
     var jf = Path.Combine(dir, "jeu.txt"); if (jeu != null) File.WriteAllText(jf, jeu, new UTF8Encoding(false));
-    var exe = Path.Combine(dir, "FF14 Stats.exe");
+    var exe = Path.Combine(dir, "XIVStatisfy.exe");
     if (bureau) Raccourci(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), exe, dir);
     if (menu) Raccourci(Environment.GetFolderPath(Environment.SpecialFolder.Programs), exe, dir);
     if (inscrire) using (var k = Registry.CurrentUser.CreateSubKey(CLE)) {
@@ -79,8 +79,8 @@ static class Installateur {
   static string Choisir(string titre, string d) { using (var f = new FolderBrowserDialog { Description = titre, SelectedPath = d }) return f.ShowDialog() == DialogResult.OK ? f.SelectedPath : null; }
 
   static Form Fenetre(string dirDefaut) {
-    var F = new Form { Text = "Installer FF14 Stats", ClientSize = new Size(580, 452), BackColor = Fond, ForeColor = Texte, Font = new Font("Segoe UI", 10), AutoScaleMode = AutoScaleMode.Dpi, AutoScaleDimensions = new SizeF(96, 96), FormBorderStyle = FormBorderStyle.FixedSingle, MaximizeBox = false, StartPosition = FormStartPosition.CenterScreen, Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) };
-    Lab(F, "FF14 Stats", 20, 42, Or, new Font("Georgia", 20, FontStyle.Bold)); Lab(F, "Appli de fans, gratuite et non officielle.", 64, 24, Gris);
+    var F = new Form { Text = "Installer XIVStatisfy", ClientSize = new Size(580, 452), BackColor = Fond, ForeColor = Texte, Font = new Font("Segoe UI", 10), AutoScaleMode = AutoScaleMode.Dpi, AutoScaleDimensions = new SizeF(96, 96), FormBorderStyle = FormBorderStyle.FixedSingle, MaximizeBox = false, StartPosition = FormStartPosition.CenterScreen, Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) };
+    Lab(F, "XIVStatisfy", 20, 42, Or, new Font("Georgia", 20, FontStyle.Bold)); Lab(F, "Version " + Application.ProductVersion.Replace(".0-beta", " bêta") + ". Appli de fans, gratuite et non officielle.", 64, 24, Gris);
     Lab(F, "Installer dans", 102, 22, Texte); var dir = Champ(F, dirDefaut, 126); var bd = Btn(F, "Parcourir", 452, 125, 100);
     Lab(F, "Dossier de Final Fantasy XIV", 168, 22, Texte); var jeu = Champ(F, Trouver() ?? "", 192); var bj = Btn(F, "Parcourir", 452, 191, 100);
     var ej = Lab(F, "", 224, 42, Gris); var c1 = Case(F, "Mettre une icône sur le bureau", 272); var c2 = Case(F, "Ajouter au menu Démarrer", 298);
@@ -88,10 +88,10 @@ static class Installateur {
     var ok = Btn(F, "Installer", 412, 396, 140, true); F.AcceptButton = ok; bool fini = false;
     EventHandler etat = (s, e) => ej.Text = Jeu(jeu.Text) != null ? "Jeu trouvé : les modèles 3D seront lus directement dedans. Rien n'est copié ni téléchargé." : "Jeu non trouvé : l'appli marchera quand même, mais sans les modèles 3D. Tu peux choisir son dossier.";
     jeu.TextChanged += etat; etat(null, null);
-    bd.Click += (s, e) => { var d = Choisir("Où installer FF14 Stats ?", dir.Text); if (d != null) dir.Text = Cible(d); };
+    bd.Click += (s, e) => { var d = Choisir("Où installer XIVStatisfy ?", dir.Text); if (d != null) dir.Text = Cible(d); };
     bj.Click += (s, e) => { var d = Choisir("Où est installé Final Fantasy XIV ?", jeu.Text); if (d != null) jeu.Text = Jeu(d) ?? d; };
     ok.Click += (s, e) => {
-      if (fini) { Process.Start("explorer.exe", "\"" + Path.Combine(dir.Text, "FF14 Stats.exe") + "\""); F.Close(); return; }
+      if (fini) { Process.Start("explorer.exe", "\"" + Path.Combine(dir.Text, "XIVStatisfy.exe") + "\""); F.Close(); return; }
       try {
         dir.Text = Cible(dir.Text); ok.Enabled = bd.Enabled = bj.Enabled = false; bar.Visible = true; msg.ForeColor = Gris; msg.Text = "Installation…"; F.UseWaitCursor = true; F.Refresh();
         Installer(dir.Text, Jeu(jeu.Text), c1.Checked, c2.Checked, true, p => { bar.Value = Math.Min(100, p); Application.DoEvents(); });
@@ -106,6 +106,6 @@ static class Installateur {
     Application.EnableVisualStyles(); string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), NOM); bool silence = false, simple = false;
     foreach (var x in a) { if (x.StartsWith("/dossier=")) dir = x.Substring(9); else if (x == "/silencieux") silence = true; else if (x == "/sans-raccourci") simple = true; }
     if (!silence) { Application.Run(Fenetre(dir)); return 0; }
-    try { Installer(Cible(dir), Trouver(), !simple, !simple, !simple, p => { }); return 0; } catch (Exception e) { File.WriteAllText(Path.Combine(Path.GetTempPath(), "ff14stats-installation.txt"), e.ToString()); return 1; }
+    try { Installer(Cible(dir), Trouver(), !simple, !simple, !simple, p => { }); return 0; } catch (Exception e) { File.WriteAllText(Path.Combine(Path.GetTempPath(), "xivstatisfy-installation.txt"), e.ToString()); return 1; }
   }
 }

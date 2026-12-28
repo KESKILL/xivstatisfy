@@ -328,7 +328,7 @@ async function m3Load(V, parts) {
 
 /* ----- Fichier 3D standard (.glb) : écriture ----- */
 async function m3Glb(V) {
-  const J = { asset: { version: "2.0", generator: "FF14 Stats" }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0, name: "Modele" }], meshes: [{ primitives: [] }], materials: [], textures: [], images: [], samplers: [{ magFilter: 9729, minFilter: 9987 }], accessors: [], bufferViews: [], buffers: [{ byteLength: 0 }] };
+  const J = { asset: { version: "2.0", generator: "XIVStatisfy" }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0, name: "Modele" }], meshes: [{ primitives: [] }], materials: [], textures: [], images: [], samplers: [{ magFilter: 9729, minFilter: 9987 }], accessors: [], bufferViews: [], buffers: [{ byteLength: 0 }] };
   const bin = []; let len = 0;
   const view = (u8, target) => { const pad = (4 - u8.byteLength % 4) % 4; J.bufferViews.push({ buffer: 0, byteOffset: len, byteLength: u8.byteLength, ...(target ? { target } : {}) }); bin.push(u8); if (pad) bin.push(new Uint8Array(pad)); len += u8.byteLength + pad; return J.bufferViews.length - 1; };
   const bytes = (a) => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);

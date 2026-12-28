@@ -1,10 +1,10 @@
-# FF14 Stats
+# XIVStatisfy `bêta 1.1`
 
-**L'appli de fans pour suivre son personnage de Final Fantasy XIV.** Gratuite, en français, pour Windows.
+**L'appli de fans pour suivre son personnage de Final Fantasy XIV.** Gratuite, en français, pour Windows. En bêta : dis-moi ce qui coince dans les [Issues](https://github.com/KESKILL/xivstatisfy/issues).
 
 Créée par **Cheeki Breeki [Lich]**.
 
-### [⬇ Télécharger l'installateur](https://github.com/KESKILL/ff14-stats/releases/latest/download/FF14-Stats-Installation.exe) · [Voir la présentation](https://keskill.github.io/ff14-stats/)
+### [⬇ Télécharger l'installateur](https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy-Installation.exe) · [Voir la présentation](https://keskill.github.io/xivstatisfy/)
 
 ![L'aperçu d'un personnage : portrait, niveau de joueur et collections](docs/images/apercu.jpg)
 
@@ -21,7 +21,7 @@ le mini cactpot, le carnet de Khloé, un profil avec un niveau de joueur, et des
 
 ## Installer
 
-1. Télécharge [FF14-Stats-Installation.exe](https://github.com/KESKILL/ff14-stats/releases/latest/download/FF14-Stats-Installation.exe).
+1. Télécharge [XIVStatisfy-Installation.exe](https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy-Installation.exe).
 2. Lance-le et suis la fenêtre. Pas besoin d'être administrateur.
 3. Ouvre l'appli avec son icône et cherche ton personnage.
 

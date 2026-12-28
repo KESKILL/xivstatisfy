@@ -7,8 +7,8 @@ const alPerm = () => "Notification" in window ? Notification.permission : "absen
 async function winNotify(text, key, go = "") {
   if (!alCfg().win || alPerm() !== "granted") return false;
   const o = { body: text, tag: key, icon: "/icon.svg", data: { go } };
-  try { const r = await navigator.serviceWorker?.getRegistration(); if (r?.active) { await r.showNotification("FF14 Stats", o); return true; } } catch {}
-  try { const n = new Notification("FF14 Stats", o); n.onclick = () => { window.focus(); if (go) guideGo(go); }; return true; } catch { return false; }
+  try { const r = await navigator.serviceWorker?.getRegistration(); if (r?.active) { await r.showNotification("XIVStatisfy", o); return true; } } catch {}
+  try { const n = new Notification("XIVStatisfy", o); n.onclick = () => { window.focus(); if (go) guideGo(go); }; return true; } catch { return false; }
 }
 // Une alerte par événement, même si on recharge la page
 function alOnce(key, until, text, go) {

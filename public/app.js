@@ -1,4 +1,4 @@
-// FF14 Stats — fiche et jobs via notre serveur (Lodestone), collections via l'API FFXIV Collect.
+// XIVStatisfy — fiche et jobs via notre serveur (Lodestone), collections via l'API FFXIV Collect.
 const COLLECT = "https://ffxivcollect.com/api";
 const LEVEL_CAP = 100;
 const DEFAULT_WORLD = "Lich";
@@ -1015,7 +1015,7 @@ function logsSetupHtml() {
       <ol>
         <li>Connecte-toi sur <a href="https://www.fflogs.com/api/clients/" target="_blank" rel="noopener">fflogs.com/api/clients</a>
           (crée un compte FF Logs si tu n'en as pas).</li>
-        <li>Clique sur <b>Create Client</b>. Nom : <code>FF14 Stats</code>. Redirect URL : <code>http://localhost:8080</code>.
+        <li>Clique sur <b>Create Client</b>. Nom : <code>XIVStatisfy</code>. Redirect URL : <code>http://localhost:8080</code>.
           Laisse <b>Public Client</b> décoché.</li>
         <li>Copie le <b>Client ID</b> et le <b>Client Secret</b> dans les cases ci-dessous.</li>
       </ol>
@@ -4202,7 +4202,7 @@ function exportBackup() {
   const blob = new Blob([JSON.stringify({ app: "ff14-stats", v: 1, date: new Date().toISOString(), data }, null, 1)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `ff14-stats-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `xivstatisfy-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -4216,7 +4216,7 @@ function importBackup(file) {
       if (!confirm(`Restaurer ${n} éléments sauvegardés le ${new Date(j.date).toLocaleString("fr-FR")} ? Tes données actuelles sur cet appareil seront remplacées.`)) return;
       for (const [k, v] of Object.entries(j.data)) if (typeof v === "string") localStorage.setItem(k, v);
       location.reload();
-    } catch { alert("Ce fichier n'est pas une sauvegarde FF14 Stats."); }
+    } catch { alert("Ce fichier n'est pas une sauvegarde XIVStatisfy."); }
   };
   r.readAsText(file);
 }

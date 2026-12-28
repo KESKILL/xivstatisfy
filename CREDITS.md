@@ -1,6 +1,6 @@
 # Crédits
 
-FF14 Stats est créée par **Cheeki Breeki [Lich]**.
+XIVStatisfy est créée par **Cheeki Breeki [Lich]**.
 
 FINAL FANTASY XIV, ses noms, textes et images appartiennent à © SQUARE ENIX CO., LTD.
 

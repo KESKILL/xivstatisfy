@@ -1,7 +1,7 @@
 # Configuration pour Render (render.com) : "New > Blueprint" et choisir ce dépôt.
 services:
   - type: web
-    name: ff14-stats
+    name: xivstatisfy
     runtime: node
     plan: free
     buildCommand: "true"

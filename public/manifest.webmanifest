@@ -1,6 +1,6 @@
 {
-  "name": "FF14 Stats",
-  "short_name": "FF14 Stats",
+  "name": "XIVStatisfy",
+  "short_name": "XIVStatisfy",
   "description": "Ton personnage FFXIV : jobs, collections et progression.",
   "start_url": "/",
   "display": "standalone",

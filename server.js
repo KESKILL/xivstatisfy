@@ -30,7 +30,7 @@ const MIME = {
 async function fetchHtml(url, fresh) {
   const hit = cache.get(url);
   if (!fresh && hit && Date.now() - hit.t < CACHE_MS) return hit.html;
-  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (FF14 Stats app)" } });
+  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (XIVStatisfy app)" } });
   if (res.status === 404) throw Object.assign(new Error("Introuvable sur le Lodestone"), { status: 404 });
   if (!res.ok) throw Object.assign(new Error("Lodestone indisponible (" + res.status + ")"), { status: 502 });
   const html = await res.text();
@@ -490,7 +490,7 @@ async function oceanFish(route) {
   if (!["indigo", "ruby"].includes(route)) throw Object.assign(new Error("Route inconnue"), { status: 404 });
   const hit = oceanCache.get(route);
   if (hit && Date.now() - hit.t < 24 * 3600e3) return hit.data;
-  const res = await fetch(`${OCEAN_DATA}${route}-FR.csv`, { headers: { "User-Agent": "Mozilla/5.0 (FF14 Stats app)" } });
+  const res = await fetch(`${OCEAN_DATA}${route}-FR.csv`, { headers: { "User-Agent": "Mozilla/5.0 (XIVStatisfy app)" } });
   if (!res.ok) throw Object.assign(new Error("Données de pêche indisponibles (" + res.status + ")"), { status: 502 });
   const yes = (v) => v === "Yes";
   const fish = parseCsv(await res.text()).map((r) => {
@@ -517,7 +517,7 @@ const tls = require("tls"), crypto = require("crypto");
 function wsConnect(host, path, onMessage, { port = 443, secure = true } = {}) {
   const key = crypto.randomBytes(16).toString("base64");
   const ready = () => {
-    sock.write(`GET ${path} HTTP/1.1\r\nHost: ${host}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: ${key}\r\nSec-WebSocket-Version: 13\r\nUser-Agent: FF14 Stats app\r\n\r\n`);
+    sock.write(`GET ${path} HTTP/1.1\r\nHost: ${host}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: ${key}\r\nSec-WebSocket-Version: 13\r\nUser-Agent: XIVStatisfy app\r\n\r\n`);
   };
   const sock = secure ? tls.connect(port, host, { servername: host }, ready) : require("net").connect(port, host, ready);
   let buf = Buffer.alloc(0), open = false;
@@ -896,7 +896,7 @@ function sendJson(res, status, data) {
 
 /* ---------- Niveau de joueur et partie commune (amis, photos, événements) ---------- */
 const niveau = require("./niveau")({ character, gql, logsCharacter, logsZones, file: process.env.HOSTED && !process.env.DATA_DIR ? "" : path.join(process.env.DATA_DIR || path.join(__dirname, "data"), "combats.json"),
-  collect: async (id) => { const r = await fetch(`https://ffxivcollect.com/api/characters/${id}`, { headers: { "User-Agent": "FF14 Stats app" } }); if (r.status === 404) return null; if (!r.ok) throw new Error("FFXIV Collect " + r.status); return r.json(); } });
+  collect: async (id) => { const r = await fetch(`https://ffxivcollect.com/api/characters/${id}`, { headers: { "User-Agent": "XIVStatisfy app" } }); if (r.status === 404) return null; if (!r.ok) throw new Error("FFXIV Collect " + r.status); return r.json(); } });
 const social = require("./social")({ character, freshCharacter: (id) => character(id, true), level: niveau, dir: process.env.DATA_DIR || path.join(__dirname, "data"),
   // En ligne, sans dossier durable, tout serait effacé à chaque redémarrage : on préfère ne pas ouvrir
   off: process.env.HOSTED && !process.env.DATA_DIR ? "La partie commune n'est pas activée sur ce serveur : il lui faut un dossier durable (DATA_DIR)." : "" });
@@ -970,4 +970,4 @@ http
       sendJson(res, e.status || 500, { error: e.message, code: e.code });
     }
   })
-  .listen(PORT, process.env.HOST || undefined, () => console.log(`FF14 Stats prêt : http://localhost:${PORT}`));
+  .listen(PORT, process.env.HOST || undefined, () => console.log(`XIVStatisfy prêt : http://localhost:${PORT}`));

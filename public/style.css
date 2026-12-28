@@ -1495,3 +1495,6 @@ input[type="checkbox"]::before { content: ""; width: 12px; height: 12px; backgro
 
 /* Fenêtre étroite : le niveau passe sous le nom au lieu de l'écraser */
 @media (max-width: 640px) { .hero { flex-wrap: wrap; } .hero > div:not(#heroLv) { flex: 1 1 180px; } }
+
+.brand small { font: 600 11px/1 "Segoe UI", system-ui, sans-serif; color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 20px; padding: 2px 7px; margin-left: 4px; vertical-align: 2px; white-space: nowrap; }
+@media (max-width: 1300px) { .brand small { display: none; } }

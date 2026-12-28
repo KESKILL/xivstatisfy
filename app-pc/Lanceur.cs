@@ -1,4 +1,4 @@
-// FF14 Stats pour Windows : démarre le serveur sans fenêtre noire, ouvre l'appli dans sa propre fenêtre,
+// XIVStatisfy pour Windows : démarre le serveur sans fenêtre noire, ouvre l'appli dans sa propre fenêtre,
 // puis arrête le serveur quand la fenêtre est fermée. Compilé par installer.js avec le compilateur fourni par Windows.
 using System;
 using System.Diagnostics;
@@ -24,7 +24,7 @@ static class Lanceur {
 
   static bool Ready() {
     try { var r = (HttpWebRequest)WebRequest.Create("http://127.0.0.1:" + PORT + "/manifest.webmanifest"); r.Timeout = 1500; r.Proxy = null;
-      using (var a = r.GetResponse()) using (var s = new StreamReader(a.GetResponseStream())) return s.ReadToEnd().Contains("FF14 Stats"); }
+      using (var a = r.GetResponse()) using (var s = new StreamReader(a.GetResponseStream())) return s.ReadToEnd().Contains("XIVStatisfy"); }
     catch { return false; }
   }
   static string Browser() {
@@ -35,7 +35,7 @@ static class Lanceur {
   static Process Window(string exe) {
     return Process.Start(new ProcessStartInfo(exe, "--app=" + Url + " --user-data-dir=\"" + Path.Combine(Dir, "profil") + "\" --no-first-run --no-default-browser-check --disable-background-mode --window-size=1320,900") { UseShellExecute = false });
   }
-  static void Error(string t) { MessageBox.Show(t, "FF14 Stats", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+  static void Error(string t) { MessageBox.Show(t, "XIVStatisfy", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
 
   // La fenêtre de l'appli déjà ouverte, s'il y en a une
   delegate bool Each(IntPtr h, IntPtr l);
@@ -48,7 +48,7 @@ static class Lanceur {
   [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out int pid);
   static IntPtr Opened() {
     var r = IntPtr.Zero; var s = new StringBuilder(200);
-    EnumWindows((h, l) => { if (!IsWindowVisible(h)) return true; GetWindowText(h, s, 200); if (s.ToString() != "FF14 Stats") return true;
+    EnumWindows((h, l) => { if (!IsWindowVisible(h)) return true; GetWindowText(h, s, 200); if (s.ToString() != "XIVStatisfy") return true;
       int pid; GetWindowThreadProcessId(h, out pid); try { var n = Process.GetProcessById(pid).ProcessName; if (n == "msedge" || n == "chrome") { r = h; return false; } } catch { } return true; }, IntPtr.Zero);
     return r;
   }
@@ -63,7 +63,7 @@ static class Lanceur {
   }
 
   [STAThread] static void Main() {
-    using (var mx = new Mutex(false, "FF14StatsLanceur")) {
+    using (var mx = new Mutex(false, "XIVStatisfyLanceur")) {
       var exe = Browser(); if (exe == null) { Error("Il faut Microsoft Edge ou Google Chrome pour afficher l'appli."); return; }
       // Déjà ouverte : on montre la fenêtre. En train de se fermer : on attend la fin, puis on démarre normalement.
       var t = DateTime.Now; bool mine = false;
