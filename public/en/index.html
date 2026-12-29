@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>XIVStatisfy</title>
+  <meta name="theme-color" content="#0f1420">
+  <script>
+    (() => {
+      const en = /^\/en(\/|$)/.test(location.pathname);
+      let l = null; try { l = localStorage.getItem("langue"); if (!l) { l = en ? "en" : localStorage.getItem("charId") || /^fr/i.test(navigator.language) ? "fr" : "en"; localStorage.setItem("langue", l); } } catch { return; }
+      if ((l === "en") !== en) location.replace((en ? "/" : "/en/") + location.search + location.hash);
+    })();
+  </script>
+  <link rel="manifest" href="/en/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="/icon.svg" alt=""><span>XIVStatisfy <small>beta 1.1</small></span></div>
+    <nav id="tabs" class="tabs" aria-label="Tabs"></nav>
+    <button id="navSet" class="ghost" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+    <button id="switchChar" class="ghost hidden">Change character</button>
+  </header>
+
+  <main id="app"></main>
+  <div id="rtBar" class="rt-bar hidden" role="group" aria-label="Get around">
+    <button id="navBack" disabled title="Go back to the previous step"><span aria-hidden="true">←</span> Back</button>
+    <button id="navTop" disabled title="Back to the top of the page"><span aria-hidden="true">↑</span> Top</button>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal__card">
+      <button class="modal__close" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/en/reglages.js"></script>
+  <script src="/en/tools.js"></script>
+  <script src="/en/images.js"></script>
+  <script src="/en/subs.js"></script>
+  <script src="/en/lost.js"></script>
+  <script src="/en/logos.js"></script>
+  <script src="/en/points.js"></script>
+  <script src="/en/craftsim.js"></script>
+  <script src="/en/craftui.js"></script>
+  <script src="/en/recolte.js"></script>
+  <script src="/en/ilesim.js"></script>
+  <script src="/en/ile.js"></script>
+  <script src="/en/level.js"></script>
+  <script src="/en/devises.js"></script>
+  <script src="/en/assist.js"></script>
+  <script src="/en/chasse.js"></script>
+  <script src="/en/ba.js"></script>
+  <script src="/en/drs.js"></script>
+  <script src="/en/ft.js"></script>
+  <script src="/en/ftm.js"></script>
+  <script src="/en/car.js"></script>
+  <script src="/en/jobs.js"></script>
+  <script src="/en/bis.js"></script>
+  <script src="/en/guides.js"></script>
+  <script src="/en/donjons.js"></script>
+  <script src="/en/howto.js"></script>
+  <script src="/en/looks.js"></script>
+  <script src="/en/objets.js"></script>
+<script src="/en/quetes.js"></script>
+<script src="/en/liens.js"></script>
+<script src="/en/pano.js"></script>
+<script src="/en/anim3d.js"></script>
+<script src="/en/effets3d.js"></script>
+<script src="/en/modele3d.js"></script>
+<script src="/en/modeles.js"></script>
+<script src="/en/apercu3d.js"></script>
+  <script src="/en/alertes.js"></script>
+  <script src="/en/soir.js"></script>
+  <script src="/en/amis.js"></script>
+  <script src="/en/app.js"></script>
+  <script src="/en/retour.js"></script>
+  <script src="/en/nav.js"></script>
+  <script src="/en/anim.js"></script>
+</body>
+</html>

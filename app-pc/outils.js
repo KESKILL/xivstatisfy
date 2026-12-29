@@ -19,5 +19,5 @@ foreach ($d in $imgs) { $w.Write([byte[]]$d) }; $w.Flush(); [IO.File]::WriteAllB
 }
 const compiler = (src, exe, ico, plus = []) => execFileSync(CSC, ["/nologo", "/codepage:65001", "/target:winexe", "/optimize", `/win32icon:${ico}`, "/r:System.Windows.Forms.dll", "/r:System.Drawing.dll", `/out:${exe}`, path.join(__dirname, src), ...plus], { stdio: ["ignore", "inherit", "inherit"] });
 // Les fichiers de l'appli elle-même, sans clé, sans données et sans réglages
-const APPLI = ["server.js", "niveau.js", "social.js", "jeu3d.js", "package.json", "update-strats.js"];
+const APPLI = ["server.js", "niveau.js", "social.js", "serveur-langue.js", "jeu3d.js", "package.json", "update-strats.js"];
 module.exports = { ps, q, icone, compiler, APPLI };

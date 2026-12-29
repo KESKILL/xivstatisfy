@@ -115,7 +115,9 @@ function renderSearch(message) {
       </form>
       ${message ? `<p class="error">${esc(message)}</p>` : ""}
       <div class="results" id="results"></div>
-    </section>`;
+    </section>
+    <p class="lang-pick">${RG_LANGS.map(([k, n]) => `<button class="ghost small" data-lang="${k}" aria-pressed="${(k === "en") === RG_EN}">${n}</button>`).join("")}</p>`;
+  $app.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => rgLang(b.dataset.lang)));
   const form = document.getElementById("searchForm");
   document.getElementById("back")?.addEventListener("click", () => {
     state.screen = "char";

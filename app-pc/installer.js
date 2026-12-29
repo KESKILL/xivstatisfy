@@ -3,6 +3,8 @@
 const fs = require("fs"), path = require("path");
 const SRC = path.join(__dirname, ".."), DST = path.resolve(process.argv[2] || path.join(require("os").homedir(), "XIVStatisfy"));
 const { ps, q, icone, compiler, APPLI } = require("./outils");
+// La version anglaise (public/en) est refaite à partir de la française
+if (fs.existsSync(path.join(SRC, "langue/construire-en.js"))) require("child_process").execFileSync(process.execPath, [path.join(SRC, "langue/construire-en.js")], { stdio: ["ignore", "ignore", "inherit"] });
 fs.mkdirSync(DST, { recursive: true });
 for (const f of APPLI) fs.copyFileSync(path.join(SRC, f), path.join(DST, f));
 fs.cpSync(path.join(SRC, "public"), path.join(DST, "public"), { recursive: true, force: true });

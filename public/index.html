@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>XIVStatisfy</title>
   <meta name="theme-color" content="#0f1420">
+  <script>
+    // Langue choisie dans Paramètres. La première fois : celle du navigateur, et le français pour qui avait déjà l'appli.
+    (() => {
+      const en = /^\/en(\/|$)/.test(location.pathname);
+      let l = null; try { l = localStorage.getItem("langue"); if (!l) { l = en ? "en" : localStorage.getItem("charId") || /^fr/i.test(navigator.language) ? "fr" : "en"; localStorage.setItem("langue", l); } } catch { return; }
+      if ((l === "en") !== en) location.replace((en ? "/" : "/en/") + location.search + location.hash);
+    })();
+  </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon.svg">

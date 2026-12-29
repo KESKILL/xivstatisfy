@@ -13,6 +13,8 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 static class Installateur {
+  // Français sur un Windows en français, anglais ailleurs
+  static string T(string fr, string en) { return System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr" ? fr : en; }
   const string NOM = "XIVStatisfy", CLE = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\XIVStatisfy";
 
   /* ----- Où est le jeu ----- */
@@ -45,8 +47,8 @@ static class Installateur {
   // Un dossier qui contient déjà autre chose n'est jamais mélangé avec l'appli
   static string Cible(string d) { d = Path.GetFullPath(d.Trim().Trim('"')); return Directory.Exists(d) && !Nous(d) && Directory.GetFileSystemEntries(d).Length > 0 ? Path.Combine(d, NOM) : d; }
   static void Installer(string dir, string jeu, bool bureau, bool menu, bool inscrire, Action<int> avance) {
-    if (Occupe(dir)) throw new Exception("L'appli est ouverte. Ferme sa fenêtre, puis réessaie.");
-    bool maj = Nous(dir); if (!maj && Directory.Exists(dir) && Directory.GetFileSystemEntries(dir).Length > 0) throw new Exception("Ce dossier contient déjà d'autres fichiers. Choisis-en un autre.");
+    if (Occupe(dir)) throw new Exception(T("L'appli est ouverte. Ferme sa fenêtre, puis réessaie.", "The app is open. Close its window, then try again."));
+    bool maj = Nous(dir); if (!maj && Directory.Exists(dir) && Directory.GetFileSystemEntries(dir).Length > 0) throw new Exception(T("Ce dossier contient déjà d'autres fichiers. Choisis-en un autre.", "This folder already contains other files. Choose another one."));
     Directory.CreateDirectory(dir);
     if (maj && Directory.Exists(Path.Combine(dir, "public"))) Directory.Delete(Path.Combine(dir, "public"), true); // l'ancienne version des pages ; clé, données et profil restent
     using (var z = new ZipArchive(Assembly.GetExecutingAssembly().GetManifestResourceStream("contenu.zip"))) {
@@ -79,23 +81,23 @@ static class Installateur {
   static string Choisir(string titre, string d) { using (var f = new FolderBrowserDialog { Description = titre, SelectedPath = d }) return f.ShowDialog() == DialogResult.OK ? f.SelectedPath : null; }
 
   static Form Fenetre(string dirDefaut) {
-    var F = new Form { Text = "Installer XIVStatisfy", ClientSize = new Size(580, 452), BackColor = Fond, ForeColor = Texte, Font = new Font("Segoe UI", 10), AutoScaleMode = AutoScaleMode.Dpi, AutoScaleDimensions = new SizeF(96, 96), FormBorderStyle = FormBorderStyle.FixedSingle, MaximizeBox = false, StartPosition = FormStartPosition.CenterScreen, Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) };
-    Lab(F, "XIVStatisfy", 20, 42, Or, new Font("Georgia", 20, FontStyle.Bold)); Lab(F, "Version " + Application.ProductVersion.Replace(".0-beta", " bêta") + ". Appli de fans, gratuite et non officielle.", 64, 24, Gris);
-    Lab(F, "Installer dans", 102, 22, Texte); var dir = Champ(F, dirDefaut, 126); var bd = Btn(F, "Parcourir", 452, 125, 100);
-    Lab(F, "Dossier de Final Fantasy XIV", 168, 22, Texte); var jeu = Champ(F, Trouver() ?? "", 192); var bj = Btn(F, "Parcourir", 452, 191, 100);
-    var ej = Lab(F, "", 224, 42, Gris); var c1 = Case(F, "Mettre une icône sur le bureau", 272); var c2 = Case(F, "Ajouter au menu Démarrer", 298);
+    var F = new Form { Text = T("Installer XIVStatisfy", "Install XIVStatisfy"), ClientSize = new Size(580, 452), BackColor = Fond, ForeColor = Texte, Font = new Font("Segoe UI", 10), AutoScaleMode = AutoScaleMode.Dpi, AutoScaleDimensions = new SizeF(96, 96), FormBorderStyle = FormBorderStyle.FixedSingle, MaximizeBox = false, StartPosition = FormStartPosition.CenterScreen, Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) };
+    Lab(F, "XIVStatisfy", 20, 42, Or, new Font("Georgia", 20, FontStyle.Bold)); Lab(F, "Version " + Application.ProductVersion.Replace(".0-beta", T(" bêta", " beta")) + T(". Appli de fans, gratuite et non officielle.", ". Fan-made app, free and unofficial."), 64, 24, Gris);
+    Lab(F, T("Installer dans", "Install in"), 102, 22, Texte); var dir = Champ(F, dirDefaut, 126); var bd = Btn(F, T("Parcourir", "Browse"), 452, 125, 100);
+    Lab(F, T("Dossier de Final Fantasy XIV", "Final Fantasy XIV folder"), 168, 22, Texte); var jeu = Champ(F, Trouver() ?? "", 192); var bj = Btn(F, T("Parcourir", "Browse"), 452, 191, 100);
+    var ej = Lab(F, "", 224, 42, Gris); var c1 = Case(F, T("Mettre une icône sur le bureau", "Put an icon on the desktop"), 272); var c2 = Case(F, T("Ajouter au menu Démarrer", "Add to the Start menu"), 298);
     var msg = Lab(F, "", 332, 42, Gris); var bar = new ProgressBar { Left = 28, Top = 380, Width = 524, Height = 6, Visible = false }; F.Controls.Add(bar);
-    var ok = Btn(F, "Installer", 412, 396, 140, true); F.AcceptButton = ok; bool fini = false;
-    EventHandler etat = (s, e) => ej.Text = Jeu(jeu.Text) != null ? "Jeu trouvé : les modèles 3D seront lus directement dedans. Rien n'est copié ni téléchargé." : "Jeu non trouvé : l'appli marchera quand même, mais sans les modèles 3D. Tu peux choisir son dossier.";
+    var ok = Btn(F, T("Installer", "Install"), 412, 396, 140, true); F.AcceptButton = ok; bool fini = false;
+    EventHandler etat = (s, e) => ej.Text = Jeu(jeu.Text) != null ? T("Jeu trouvé : les modèles 3D seront lus directement dedans. Rien n'est copié ni téléchargé.", "Game found: 3D models will be read straight from it. Nothing is copied or downloaded.") : T("Jeu non trouvé : l'appli marchera quand même, mais sans les modèles 3D. Tu peux choisir son dossier.", "Game not found: the app will still work, but without the 3D models. You can choose its folder.");
     jeu.TextChanged += etat; etat(null, null);
-    bd.Click += (s, e) => { var d = Choisir("Où installer XIVStatisfy ?", dir.Text); if (d != null) dir.Text = Cible(d); };
-    bj.Click += (s, e) => { var d = Choisir("Où est installé Final Fantasy XIV ?", jeu.Text); if (d != null) jeu.Text = Jeu(d) ?? d; };
+    bd.Click += (s, e) => { var d = Choisir(T("Où installer XIVStatisfy ?", "Where should XIVStatisfy be installed?"), dir.Text); if (d != null) dir.Text = Cible(d); };
+    bj.Click += (s, e) => { var d = Choisir(T("Où est installé Final Fantasy XIV ?", "Where is Final Fantasy XIV installed?"), jeu.Text); if (d != null) jeu.Text = Jeu(d) ?? d; };
     ok.Click += (s, e) => {
       if (fini) { Process.Start("explorer.exe", "\"" + Path.Combine(dir.Text, "XIVStatisfy.exe") + "\""); F.Close(); return; }
       try {
-        dir.Text = Cible(dir.Text); ok.Enabled = bd.Enabled = bj.Enabled = false; bar.Visible = true; msg.ForeColor = Gris; msg.Text = "Installation…"; F.UseWaitCursor = true; F.Refresh();
+        dir.Text = Cible(dir.Text); ok.Enabled = bd.Enabled = bj.Enabled = false; bar.Visible = true; msg.ForeColor = Gris; msg.Text = T("Installation…", "Installing…"); F.UseWaitCursor = true; F.Refresh();
         Installer(dir.Text, Jeu(jeu.Text), c1.Checked, c2.Checked, true, p => { bar.Value = Math.Min(100, p); Application.DoEvents(); });
-        fini = true; msg.Text = "C'est installé."; ok.Text = "Ouvrir l'appli";
+        fini = true; msg.Text = T("C'est installé.", "It's installed."); ok.Text = T("Ouvrir l'appli", "Open the app");
       } catch (Exception x) { msg.ForeColor = Color.Salmon; msg.Text = x.Message; bar.Visible = false; bd.Enabled = bj.Enabled = true; }
       F.UseWaitCursor = false; ok.Enabled = true;
     };

@@ -31,12 +31,21 @@ async function js(code) {
     const t = Date.now(); adb("shell", "am", "start", "-n", PKG + "/.MainActivity"); await page();
     test("ouverture", true, Math.round((Date.now() - t) / 1000) + " s"); await dors(4); photo("1-accueil");
     test("titre", await js("return document.title") === "XIVStatisfy");
+    test("anglais sur un téléphone en anglais", await js("return location.pathname + document.documentElement.lang") === "/en/en");
     await js(`selectChar("62931311"); for (let i = 0; i < 60 && state.char?.id != "62931311"; i++) await new Promise(r => setTimeout(r, 500));`);
     test("personnage lu sur le Lodestone", (await js("return state.char?.name || ''")).length > 2); await dors(4); photo("2-apercu");
     test("Live et 3D masqués", await js(`return !document.querySelector('[data-tab="live"]') && !ACT_GROUPS.some(([k]) => k === "modeles")`));
     for (const v of ["tab:jobs", "tab:collections", "view:fights", "tab:guides", "tab:activities", "tool:hunt", "tool:market", "tab:settings"]) {
       const o = await js(`guideGo(${JSON.stringify(v)}); await new Promise(r => setTimeout(r, 2000)); return [document.documentElement.scrollWidth - innerWidth, document.getElementById("app").innerText.length]`);
       test(v, o[0] <= 0 && o[1] > 80, o.join(" / ")); photo("3-" + v.replace(":", "-"));
+    }
+    // Passage au français dans les réglages : la page se recharge, le personnage reste
+    await js("setTimeout(() => rgLang('fr'), 300)"); await dors(6);
+    test("passage au français", await js("return location.pathname + document.documentElement.lang") === "/fr");
+    test("personnage gardé", await js("for (let i = 0; i < 40 && !state.char; i++) await new Promise(r => setTimeout(r, 500)); return state.char?.id + ''") === "62931311");
+    for (const v of ["tab:collections", "tab:guides", "tab:settings"]) {
+      const o = await js(`guideGo(${JSON.stringify(v)}); await new Promise(r => setTimeout(r, 2000)); return [document.documentElement.scrollWidth - innerWidth, document.getElementById("app").innerText.length]`);
+      test("en français, " + v, o[0] <= 0 && o[1] > 80, o.join(" / ")); photo("3-fr-" + v.replace(":", "-"));
     }
     const n = await js("return navN"); adb("shell", "input", "keyevent", "4"); await dors(2);
     test("bouton retour du téléphone", await js("return navN") < n);

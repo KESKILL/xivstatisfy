@@ -29,7 +29,7 @@ jobs:
       - name: Fichiers de l'appli
         run: |
           mkdir -p android/app/src/main/assets
-          zip -qr9 android/app/src/main/assets/appli.zip server.js niveau.js social.js jeu3d.js package.json CREDITS.md public
+          zip -qr9 android/app/src/main/assets/appli.zip server.js niveau.js social.js serveur-langue.js jeu3d.js package.json CREDITS.md public
       - name: Outils Android
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
       - name: Gradle

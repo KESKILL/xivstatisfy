@@ -13,7 +13,8 @@ for (const ev of ["uncaughtException", "unhandledRejection"]) process.on(ev, (e)
   try { fs.appendFileSync(path.join(__dirname, "erreurs.log"), t); } catch { /* disque plein ou protégé */ }
 });
 const PUBLIC = path.join(__dirname, "public");
-const LODESTONE = "https://fr.finalfantasyxiv.com/lodestone";
+const langue = require("./serveur-langue");
+const lodestone = () => `https://${langue.en() ? "eu" : "fr"}.finalfantasyxiv.com/lodestone`;
 const CACHE_MS = 15 * 60 * 1000;
 const cache = new Map();
 
@@ -45,7 +46,7 @@ const decode = (s) =>
 const pick = (html, re) => { const m = html.match(re); return m ? decode(m[1]) : null; };
 
 async function search(name, world) {
-  const url = `${LODESTONE}/character/?q=${encodeURIComponent(name)}&worldname=${encodeURIComponent(world || "")}`;
+  const url = `${lodestone()}/character/?q=${encodeURIComponent(name)}&worldname=${encodeURIComponent(world || "")}`;
   const html = await fetchHtml(url);
   const results = [];
   const re = /<a href="\/lodestone\/character\/(\d+)\/" class="entry__link">([\s\S]*?)<\/a>/g;
@@ -64,8 +65,8 @@ async function search(name, world) {
 
 async function character(id, fresh) {
   const [main, jobsHtml] = await Promise.all([
-    fetchHtml(`${LODESTONE}/character/${id}/`, fresh),
-    fetchHtml(`${LODESTONE}/character/${id}/class_job/`),
+    fetchHtml(`${lodestone()}/character/${id}/`, fresh),
+    fetchHtml(`${lodestone()}/character/${id}/class_job/`),
   ]);
 
   const blocks = [];
@@ -329,7 +330,7 @@ async function logsTimeline(enc, diff) {
     if (prev && prev.name === name && t - prev.last < 10000) { if (t - prev.last > 1500) prev.count++; prev.last = t; continue; }
     items.push({ name, id: e.abilityGameID, ms: t, last: t, count: 1 });
   }
-  const fr = await actionNamesFr([...new Set(items.map((i) => i.id))]);
+  const fr = langue.en() ? {} : await actionNamesFr([...new Set(items.map((i) => i.id))]);
   for (const i of items) { if (fr[i.id]) i.fr = fr[i.id]; delete i.last; delete i.id; }
   return {
     source: { url: `https://www.fflogs.com/reports/${code}#fight=${fightID}`, duration: fight.endTime - fight.startTime },
@@ -342,23 +343,23 @@ async function logsTimeline(enc, diff) {
 const SLOTS = { 0: "Arme", 1: "Bouclier / main gauche", 2: "Tête", 3: "Torse", 4: "Mains", 6: "Jambes", 7: "Pieds",
   8: "Oreilles", 9: "Cou", 10: "Poignets", 11: "Bague", 12: "Bague", 13: "Cristal de l'âme" };
 async function gear(id) {
-  const main = await fetchHtml(`${LODESTONE}/character/${id}/`);
+  const main = await fetchHtml(`${lodestone()}/character/${id}/`);
   const re = /data-lazy_load_url="\/lodestone\/character\/\d+\/equipment\/tooltip\/(\d+)"><img src="([^"]+)"/g;
   const slots = [];
   let m;
   while ((m = re.exec(main))) if (!slots.some((x) => x.slot === +m[1])) slots.push({ slot: +m[1], icon: m[2] });
   const items = await Promise.all(slots.map(async ({ slot, icon }) => {
     try {
-      const t = await fetchHtml(`${LODESTONE}/character/${id}/equipment/tooltip/${slot}`);
+      const t = await fetchHtml(`${lodestone()}/character/${id}/equipment/tooltip/${slot}`);
       return {
-        slot, slotName: SLOTS[slot] || "?", icon,
+        slot, slotName: langue.tr(SLOTS[slot]) || "?", icon,
         name: pick(t, /db-tooltip__item__name[^>]*>([^<]+)/),
         category: pick(t, /db-tooltip__item__category">([^<]+)/),
         ilvl: parseInt(pick(t, /db-tooltip__item__level[^>]*>[^<\d]*(\d+)/) || "0", 10),
         level: parseInt(pick(t, /db-tooltip__item_equipment__level">[^<\d]*(\d+)/) || "0", 10),
         glamour: pick(t, /db-tooltip__item__mirage[\s\S]*?<p>([^<]+)/),
       };
-    } catch { return { slot, slotName: SLOTS[slot] || "?", icon, name: null, ilvl: 0 }; }
+    } catch { return { slot, slotName: langue.tr(SLOTS[slot]) || "?", icon, name: null, ilvl: 0 }; }
   }));
   const job = pick(main, /character__class__data"><p>([^<]+)/);
   return { job, items: items.sort((a, b) => a.slot - b.slot) };
@@ -454,7 +455,7 @@ async function fcMembers(fcId) {
   const members = [];
   let name = null;
   for (let page = 1; page <= 10; page++) {
-    const html = await fetchHtml(`${LODESTONE}/freecompany/${fcId}/member/?page=${page}`);
+    const html = await fetchHtml(`${lodestone()}/freecompany/${fcId}/member/?page=${page}`);
     name ||= pick(html, /entry__freecompany__name">([^<]+)/);
     const re = /<li class="entry"><a href="\/lodestone\/character\/(\d+)\/" class="entry__bg">([\s\S]*?)<\/a><\/li>/g;
     let m;
@@ -843,7 +844,7 @@ async function route3d(req, res, url) {
    Lecture seule, sur ce PC. On ne garde que « Vous avez accompli / acceptez / abandonnez la quête », avec le nom du personnage connecté. */
 const ACT_DIRS = process.env.ACT_LOGS ? [process.env.ACT_LOGS] : [path.join(process.env.APPDATA || "", "Advanced Combat Tracker", "FFXIVLogs"), path.join(require("os").homedir(), "Documents", "IINACT")];
 const ACT_CACHE = path.join(__dirname, ".quetes-act.json");
-const ACT_MARKS = [["accompli la quête", "f"], ["acceptez la quête", "a"], ["abandonnez la quête", "x"]].map(([t, k]) => [Buffer.from(t), k]);
+const ACT_MARKS = [["accompli la quête", "f"], ["acceptez la quête", "a"], ["abandonnez la quête", "x"], ["” complete!", "f"], ["” accepted.", "a"], ["” abandoned.", "x"]].map(([t, k]) => [Buffer.from(t), k]);
 const ACT_WHO = Buffer.from("\n02|");
 async function actScanFile(file) {
   const out = [], h = await fs.promises.open(file), B = Buffer.alloc(1 << 23);
@@ -859,8 +860,8 @@ async function actScanFile(file) {
       for (const [i, k] of ev) {
         const e = c.indexOf(10, i), p = c.toString("utf8", c.lastIndexOf(10, i - 1) + 1, e < 0 ? c.length : e).split("|");
         if (!k) { who = p[3] || who; continue; }
-        const m = p[0] === "00" && !p[3] && p[4]?.match(/^Vous (?:avez accompli|acceptez|abandonnez) la quête\s*[“"«]\s*(.+?)\s*[”"»]\s*\.?\s*$/);
-        if (m && who) out.push([who, k, m[1], p[1].slice(0, 10)]);
+        const m = p[0] === "00" && !p[3] && p[4]?.match(/^Vous (?:avez accompli|acceptez|abandonnez) la quête\s*[“"«]\s*(.+?)\s*[”"»]\s*\.?\s*$|^“(.+?)[,.]?” (?:complete!|accepted\.|abandoned\.)\s*$/);
+        if (m && who) out.push([who, k, m[1] || m[2], p[1].slice(0, 10)]);
       }
     }
   } finally { await h.close(); }
@@ -890,6 +891,7 @@ async function actQuests(req, res, url) {
 }
 
 function sendJson(res, status, data) {
+  if (data?.error) data = { ...data, error: langue.tr(data.error) };
   res.writeHead(status, { "Content-Type": MIME[".json"], "Access-Control-Allow-Origin": "*" });
   res.end(JSON.stringify(data));
 }
@@ -902,7 +904,7 @@ const social = require("./social")({ character, freshCharacter: (id) => characte
   off: process.env.HOSTED && !process.env.DATA_DIR ? "La partie commune n'est pas activée sur ce serveur : il lui faut un dossier durable (DATA_DIR)." : "" });
 
 http
-  .createServer(async (req, res) => {
+  .createServer((req, res) => langue.suivre(req, async () => {
     const url = new URL(req.url, "http://localhost");
     try {
       if (url.pathname === "/api/search") {
@@ -954,7 +956,7 @@ http
       if (lm) return sendJson(res, 200, await logsCharacter(lm[1], url.searchParams.get("zone"), url.searchParams.get("difficulty")));
       if (url.pathname.startsWith("/api/social/")) return await social(req, res, url);
       const nvm = url.pathname.match(/^\/api\/niveau\/(\d{1,12})$/);
-      if (nvm) return sendJson(res, 200, await niveau(nvm[1], url.searchParams.has("fresh")));
+      if (nvm) return sendJson(res, 200, langue.trNiveau(await niveau(nvm[1], url.searchParams.has("fresh"))));
       if (url.pathname.startsWith("/api/3d/")) return await route3d(req, res, url);
       if (url.pathname === "/api/quetes/act") return await actQuests(req, res, url);
       if (url.pathname.startsWith("/api/")) return sendJson(res, 404, { error: "Inconnu" });
@@ -969,5 +971,5 @@ http
     } catch (e) {
       sendJson(res, e.status || 500, { error: e.message, code: e.code });
     }
-  })
+  }))
   .listen(PORT, process.env.HOST || undefined, () => console.log(`XIVStatisfy prêt : http://localhost:${PORT}`));

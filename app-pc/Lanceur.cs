@@ -11,6 +11,8 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 static class Lanceur {
+  // Français sur un Windows en français, anglais ailleurs
+  static string T(string fr, string en) { return System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr" ? fr : en; }
   const int PORT = 8117;
   static readonly string Url = "http://localhost:" + PORT + "/";
   static readonly string Dir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
@@ -64,23 +66,23 @@ static class Lanceur {
 
   [STAThread] static void Main() {
     using (var mx = new Mutex(false, "XIVStatisfyLanceur")) {
-      var exe = Browser(); if (exe == null) { Error("Il faut Microsoft Edge ou Google Chrome pour afficher l'appli."); return; }
+      var exe = Browser(); if (exe == null) { Error(T("Il faut Microsoft Edge ou Google Chrome pour afficher l'appli.", "Microsoft Edge or Google Chrome is needed to show the app.")); return; }
       // Déjà ouverte : on montre la fenêtre. En train de se fermer : on attend la fin, puis on démarre normalement.
       var t = DateTime.Now; bool mine = false;
       while (!mine) {
         try { mine = mx.WaitOne(300); } catch (AbandonedMutexException) { mine = true; }
         if (mine) break;
         var h = Opened(); if (h != IntPtr.Zero) { Thread.Sleep(900); if (Opened() == h) { if (IsIconic(h)) ShowWindow(h, 9); SetForegroundWindow(h); return; } }
-        if ((DateTime.Now - t).TotalSeconds > 30) { Error("L'appli n'a pas fini de se fermer. Réessaie dans un instant."); return; }
+        if ((DateTime.Now - t).TotalSeconds > 30) { Error(T("L'appli n'a pas fini de se fermer. Réessaie dans un instant.", "The app hasn't finished closing. Try again in a moment.")); return; }
       }
       for (int i = 0; i < 40 && Busy() && Opened() == IntPtr.Zero; i++) Thread.Sleep(250);
       job = CreateJobObject(IntPtr.Zero, null);
       var x = new Ext(); x.B.Flags = 0x2000; SetInformationJobObject(job, 9, ref x, Marshal.SizeOf(x));
       Process srv = null;
       if (!Ready()) {
-        try { srv = Server(); } catch (Exception e) { Error("Le serveur de l'appli n'a pas démarré : " + e.Message); return; }
+        try { srv = Server(); } catch (Exception e) { Error(T("Le serveur de l'appli n'a pas démarré : ", "The app's server didn't start: ") + e.Message); return; }
         int n = 0; while (!Ready() && n++ < 80 && !srv.HasExited) Thread.Sleep(200);
-        if (!Ready()) { try { srv.Kill(); } catch { } Error("L'appli n'a pas réussi à démarrer. Le port " + PORT + " est peut-être déjà pris par un autre programme."); return; }
+        if (!Ready()) { try { srv.Kill(); } catch { } Error(T("L'appli n'a pas réussi à démarrer. Le port ", "The app couldn't start. Port ") + PORT + T(" est peut-être déjà pris par un autre programme.", " may already be used by another program.")); return; }
       }
       var w = Window(exe); for (int i = 0; i < 60 && !Busy(); i++) Thread.Sleep(250);
       // Tant que la fenêtre est là, le serveur doit tourner : on le relance s'il s'arrête

@@ -5,6 +5,9 @@ const RG_COLORS = { or: ["Or", "#d9b25f"], azur: ["Azur", "#7fb8f0"], emeraude: 
 const RG_FONTS = { conte: ["Livre de contes", `"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif`], simple: ["Simple", `system-ui, "Segoe UI", sans-serif`], ronde: ["Arrondie", `"Trebuchet MS", "Segoe UI", sans-serif`] };
 const RG_SEC = [["soir", "Que faire ce soir ?"], ["perso", "Ton personnage"], ["semaine", "À faire cette semaine"], ["souhaits", "Ma liste de souhaits"], ["objectifs", "Objectifs de la semaine"], ["compteurs", "Mes compteurs"], ["coll", "Collections"], ["news", "Nouveau dans les collections"], ["histo", "Historique"]];
 const RG_DEF = { theme: "nuit", color: "or", font: "conte", size: 100, round: 12, anim: true, amb: true, start: "overview", order: [], off: [], secOff: [], bar: "droite" };
+// Deux versions de l'appli : / en français, /en/ en anglais (refaite à partir de celle-ci). Le choix est relu au début de chaque page.
+const RG_LANGS = [["fr", `Fran${"ç"}ais`], ["en", "English"]], RG_EN = /^\/en(\/|$)/.test(location.pathname);
+const rgLang = (l) => { if ((l === "en") === RG_EN) return; localStorage.setItem("langue", l); location.replace(l === "en" ? "/en/" : "/"); };
 const rgCfg = () => { let c = {}; try { c = JSON.parse(localStorage.getItem("reglages")) || {}; } catch {} return { ...RG_DEF, ...c }; };
 const rgSave = (patch) => { localStorage.setItem("reglages", JSON.stringify({ ...rgCfg(), ...patch })); rgApply(); };
 const rgColor = (c) => RG_COLORS[c]?.[1] || (/^#[0-9a-f]{6}$/i.test(c) ? c : RG_COLORS.or[1]);
@@ -46,6 +49,7 @@ function reglagesHtml() {
   const seg = (k, cur, l) => `<div class="seg" role="group">${l.map(([v, n]) => `<button data-rg="${k}" data-v="${v}" class="${String(cur) === String(v) ? "active" : ""}" aria-pressed="${String(cur) === String(v)}">${n}</button>`).join("")}</div>`;
   const tabs = rgTabs(NAV_TABS), custom = c.color.startsWith("#");
   return `<div class="st-page"><h1 class="gd-h">Paramètres</h1><p class="muted">Gardés sur cet appareil. Tout s'applique tout de suite.</p>
+    <section class="panel"><h2>${`Langue`}${RG_EN ? "" : " (language)"}</h2><div class="st-row"><span>Langue de l'appli</span>${seg("lang", RG_EN ? "en" : "fr", RG_LANGS)}</div></section>
     <section class="panel"><h2>Apparence</h2>
       <div class="st-row"><span>Fond</span><div class="st-sws">${Object.entries(RG_THEMES).map(([k, t]) => sw("data-rg-theme", k, c.theme, t[0], `linear-gradient(135deg, ${t[1]} 50%, ${t[3]} 50%)`)).join("")}</div></div>
       <div class="st-row"><span>Couleur</span><div class="st-sws">${Object.entries(RG_COLORS).map(([k, t]) => sw("data-rg-color", k, c.color, t[0], t[1])).join("")}<label class="rg-sw${custom ? " on" : ""}"><input type="color" id="rgPick" value="${rgColor(c.color)}" aria-label="Choisir ma couleur">La mienne</label></div></div>
@@ -73,6 +77,7 @@ function bindReglages($t) {
   $t.querySelector(".st-page").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
     if (d.rgTheme) set({ theme: d.rgTheme }); else if (d.rgColor) set({ color: d.rgColor });
+    else if (d.rg === "lang") rgLang(d.v);
     else if (d.rg) set({ [d.rg]: d.v === "true" ? true : d.v === "false" ? false : isNaN(d.v) ? d.v : +d.v });
     else if (d.rgUp || d.rgDown) { const l = rgTabs(NAV_TABS).map(([k]) => k), i = l.indexOf(d.rgUp || d.rgDown), j = i + (d.rgUp ? -1 : 1); [l[i], l[j]] = [l[j], l[i]]; set({ order: l }); }
     else if (b.id === "rgReset") { localStorage.removeItem("reglages"); rgApply(); again(); }

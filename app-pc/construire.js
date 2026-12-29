@@ -3,6 +3,8 @@
 const fs = require("fs"), path = require("path");
 const { ps, q, icone, compiler, APPLI } = require("./outils");
 const SRC = path.join(__dirname, ".."), OUT = path.join(SRC, "sortie"), DEPOT = path.join(OUT, "xivstatisfy"), TMP = path.join(OUT, "contenu");
+// La version anglaise (public/en) est refaite à partir de la française
+if (fs.existsSync(path.join(SRC, "langue/construire-en.js"))) require("child_process").execFileSync(process.execPath, [path.join(SRC, "langue/construire-en.js")], { stdio: ["ignore", "ignore", "inherit"] });
 const version = require("../package.json").version, num = version.split("-")[0], EXT = /\.(js|json|css|html|svg|webmanifest)$/;
 const copie = (de, a, l) => { for (const f of l) { fs.mkdirSync(path.dirname(path.join(a, f)), { recursive: true }); fs.copyFileSync(path.join(de, f), path.join(a, f)); } };
 const pages = (de, a) => fs.cpSync(path.join(de, "public"), path.join(a, "public"), { recursive: true, filter: (f) => { if (fs.statSync(f).isDirectory() || EXT.test(f)) return true; console.log("Laissé de côté :", f); return false; } });

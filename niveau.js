@@ -30,7 +30,7 @@ module.exports = ({ character, collect, gql, logsCharacter, logsZones, file }) =
       const r = (await gql(`query($id: Int!) { characterData { character(id: $id) { z: zoneRankings(zoneID: ${z.id}, difficulty: ${z.difficulties.some((d) => d.id === 101) ? 101 : 100}, metric: rdps) } } }`, { id: s.ff }, 0)).characterData.character;
       s.z[z.id] = { t: Date.now(), l: (r?.z?.rankings || []).filter((x) => x.totalKills).map((x) => ({ enc: x.encounter.id, name: x.encounter.name, zone: z.name, kind: z.kind, kills: x.totalKills, pct: typeof x.rankPercent === "number" ? Math.floor(x.rankPercent) : 0, spec: x.bestSpec || x.spec || "" })) };
       keep();
-    } catch (e) { queue.unshift({ id, z }); pauseUntil = Date.now() + (/limite|429/.test(e.message) ? 65 : 5) * 60e3; }
+    } catch (e) { queue.unshift({ id, z }); pauseUntil = Date.now() + (/limit|429/.test(e.message) ? 65 : 5) * 60e3; }
     busy = setTimeout(work, GAP); busy.unref?.();
   }
   async function fights(id) {

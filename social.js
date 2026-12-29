@@ -2,6 +2,7 @@
    - Pas de mot de passe ni d'adresse mail : un joueur prouve que son personnage est à lui en mettant un code dans sa présentation du Lodestone.
    - Tout est rangé dans un dossier à part (DATA_DIR, sinon « data » à côté du serveur), jamais servi directement.
    - Chaque lecture vérifie que la personne a le droit de voir (ami, membre du groupe). */
+const { tr, trNiveau } = require("./serveur-langue");
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const fail = (status, message, code) => Object.assign(new Error(message), { status, code });
 const rid = (n = 12) => crypto.randomBytes(n).toString("base64url");
@@ -102,7 +103,7 @@ module.exports = ({ dir, off, character, freshCharacter, level }) => {
     const base = { ...card(u), rel: relation(me, u), since: u.since, blocked: me.blocked.includes(u.id) };
     if (!canSee(me, u)) return { ...base, closed: true };
     const p = { ...cleanProfile(u.profile), fc: u.fc?.name || "" }, mine = me.id === u.id, hide = (k) => !mine && p.hide.includes(k);
-    let lv = null; if (!hide("level")) try { lv = await level(u.id); } catch {}
+    let lv = null; if (!hide("level")) try { lv = trNiveau(await level(u.id)); } catch {}
     if (lv && hide("fights")) lv = { ...lv, fights: [], parts: lv.parts.filter((x) => !["fights", "scores"].includes(x.k)), badges: lv.badges.filter((x) => !["ultimate", "savage", "extreme", "score"].includes(x.k)) };
     if (lv && hide("badges")) lv = { ...lv, badges: [] };
     return { ...base, profile: p, level: lv, photos: !hide("photos") && (mine || isFriend(me, u)) ? db.posts.filter((x) => x.u === u.id).slice(-9).reverse().map((x) => post(me, x)) : [] };
@@ -272,6 +273,6 @@ module.exports = ({ dir, off, character, freshCharacter, level }) => {
       }
       if (!Object.hasOwn(GET, k)) throw fail(404, "Inconnu");
       return send(res, 200, await GET[k](u, url.searchParams));
-    } catch (e) { if (!e.status) console.error("social", k, e.message); if (!res.headersSent) send(res, e.status || 500, { error: e.status ? e.message : "Erreur du serveur", code: e.code }); }
+    } catch (e) { if (!e.status) console.error("social", k, e.message); if (!res.headersSent) send(res, e.status || 500, { error: tr(e.status ? e.message : "Erreur du serveur"), code: e.code }); }
   };
 };

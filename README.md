@@ -1,8 +1,10 @@
 # XIVStatisfy `bêta 1.1`
 
-**L'appli de fans pour suivre son personnage de Final Fantasy XIV.** Gratuite, en français, pour Windows. En bêta : dis-moi ce qui coince dans les [Issues](https://github.com/KESKILL/xivstatisfy/issues).
+**L'appli de fans pour suivre son personnage de Final Fantasy XIV.** Gratuite, en français et en anglais, pour Windows. En bêta : dis-moi ce qui coince dans les [Issues](https://github.com/KESKILL/xivstatisfy/issues).
 
 Créée par **Cheeki Breeki [Lich]**.
+
+**English:** a free fan-made companion for your Final Fantasy XIV character: collections, jobs, items, hunts and guides. The app is fully available in English. It follows your system language the first time, and you can change it in Settings.
 
 ### [⬇ Télécharger l'installateur](https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy-Installation.exe) · [Voir la présentation](https://keskill.github.io/xivstatisfy/)
 
@@ -30,6 +32,7 @@ Le programme n'est pas signé : Windows peut afficher un avertissement « édite
 
 **Mettre à jour :** ferme l'appli et lance le nouvel installateur. Réglages, notes et clé sont gardés.
 **Désinstaller :** Paramètres de Windows, Applications.
+**Changer de langue :** dans l'appli, Paramètres, Langue.
 
 ## Questions
 
