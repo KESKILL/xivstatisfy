@@ -7,7 +7,7 @@ const PAGE = 300; // éléments affichés à la fois dans une collection
 const COLLECTIONS = [
   { key: "mounts", label: "Mounts" },
   { key: "minions", label: "Minions" },
-  { key: "achievements", label: "Achievement" },
+  { key: "achievements", label: "Achievements" },
   { key: "orchestrions", label: "Orchestrion rolls" },
   { key: "emotes", label: "Emotes" },
   { key: "hairstyles", label: "Hairstyles" },
@@ -4058,7 +4058,7 @@ function fcHtml() {
   const d = fcState.data;
   const body = !d || d.loading ? `<p class="loading">Reading the Lodestone…</p>` : d.error ? `<p class="error">${esc(d.error)}</p>` : `
     <p class="muted small">${d.members.length} members. ${Object.keys(fcState.stats).length ? "" : `<button class="ghost small-btn" id="fcStats">Load their collections</button>`} “+ Friend” adds them to your comparisons.</p>
-    <div class="compare-wrap fc-wrap"><table class="compare fc-table"><thead><tr><th>Member</th><th>Mounts</th><th>Minions</th><th>Achievement</th><th></th></tr></thead>
+    <div class="compare-wrap fc-wrap"><table class="compare fc-table"><thead><tr><th>Member</th><th>Mounts</th><th>Minions</th><th>Achievements</th><th></th></tr></thead>
       <tbody>${[...d.members].sort((a, b) => (fcState.stats[b.id]?.mounts?.count ?? -1) - (fcState.stats[a.id]?.mounts?.count ?? -1)).map(fcRowHtml).join("")}</tbody></table></div>`;
   return `<div class="panel" id="fc"><h2>My free company: ${esc(d?.name || fc.name)}</h2>${body}</div>`;
 }
