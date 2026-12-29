@@ -61,7 +61,7 @@ function jobBody(J, tab, level, name) {
   if (tab === "skills") return jobSkillsHtml(J, level);
   if (tab === "stats") return `<h4>Stat priority</h4><p>${jobTxt(J.stat)}</p>
     <ul class="jg-list"><li>Item level almost always comes first: take the highest piece, then compare stats.</li>
-    <li>While levelling, don't worry about materia: just change pieces regularly.</li>
+    <li>While leveling, don't worry about materia: just change pieces regularly.</li>
     </ul><h4>The best gear (BiS)</h4><div data-bis-body="${esc(name)}"></div>`;
   return `<p class="jg-goal"><b>The goal:</b> ${jobTxt(J.but)}</p>${jobPairs("What to watch", J.jauge)}${jobPairs("The combos", J.combo)}
     ${jobList("What to do as the fight goes on", J.prio)}${jobList("Common mistakes", J.err)}`;

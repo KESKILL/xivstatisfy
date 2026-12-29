@@ -1,12 +1,12 @@
 # XIVStatisfy `bêta 1.2`
 
-**L'appli de fans pour suivre son personnage de Final Fantasy XIV.** Gratuite, en français et en anglais, pour Windows. En bêta : dis-moi ce qui coince dans les [Issues](https://github.com/KESKILL/xivstatisfy/issues).
+**Français** · [English](README.en.md)
+
+**L'appli de fans pour suivre son personnage de Final Fantasy XIV.** Gratuite, en français et en anglais, pour Windows et Android. En bêta : dis-moi ce qui coince dans les [Issues](https://github.com/KESKILL/xivstatisfy/issues).
 
 Créée par **Cheeki Breeki [Lich]**.
 
-**English:** a free fan-made companion for your Final Fantasy XIV character: collections, jobs, items, hunts and guides. The app is fully available in English. It follows your system language the first time, and you can change it in Settings.
-
-### [⬇ Télécharger l'installateur](https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy-Installation.exe) · [Voir la présentation](https://keskill.github.io/xivstatisfy/)
+### [⬇ Windows](https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy-Installation.exe) · [⬇ Android](https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy.apk) · [Voir la présentation](https://keskill.github.io/xivstatisfy/)
 
 ![L'aperçu d'un personnage : portrait, niveau de joueur et collections](docs/images/apercu.jpg)
 
@@ -30,6 +30,9 @@ le mini cactpot, le carnet de Khloé, un profil avec un niveau de joueur, et des
 Il faut Windows 10 ou 11, Microsoft Edge (ou Chrome) et une connexion internet.
 Le programme n'est pas signé : Windows peut afficher un avertissement « éditeur inconnu ».
 
+**Sur Android** (7 ou plus récent) : télécharge [XIVStatisfy.apk](https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy.apk) et ouvre-le. Le téléphone demande d'autoriser
+l'installation, car l'appli ne vient pas du Play Store. Elle marche sans PC, mais sans les modèles 3D ni l'onglet Live. Elle te prévient quand une nouvelle version sort.
+
 **Mettre à jour :** l'appli le fait toute seule quand tu l'ouvres, à partir de la bêta 1.2. Depuis la 1.1, lance une fois le nouvel installateur. Réglages, notes et clé sont gardés.
 **Désinstaller :** Paramètres de Windows, Applications.
 **Changer de langue :** dans l'appli, Paramètres, Langue.
@@ -41,10 +44,10 @@ Non. Ce dépôt et l'installateur ne contiennent aucun modèle du jeu. L'appli l
 installé sur ton PC. L'installateur cherche le jeu tout seul, et tu peux choisir son dossier. Sans le jeu, tout le reste marche.
 
 **Pourquoi mes combats ne s'affichent pas ?**
-Il faut ta propre clé FF Logs, gratuite. L'appli explique comment la créer, dans Contenu. Elle reste sur ton PC.
+Il faut ta propre clé FF Logs, gratuite. L'appli explique comment la créer, dans Contenu. Elle reste sur ton appareil.
 
 **Où sont mes données ?**
-Sur ton PC, dans le dossier de l'appli. Les amis, photos et événements ne se partagent entre joueurs que si vous utilisez le même serveur.
+Sur ton appareil, dans le dossier de l'appli. Les amis, photos et événements ne se partagent entre joueurs que si vous utilisez le même serveur.
 
 ## Lancer depuis le code
 

@@ -2150,7 +2150,7 @@ function gearHtml() {
       <div class="gear-item ${weak.includes(i) ? "weak" : ""}">
         <img src="${esc(i.icon)}" alt="" loading="lazy">
         <div><div class="muted small">${esc(i.slotName)}</div><b>${esc(i.name || "?")}</b>${i.name ? ` <button class="linkish tc-link" data-tc-item="${esc(i.name)}" title="See on Teamcraft (recipe, where to get it…)">🔨</button>` : ""}
-          ${i.glamour ? `<div class="muted small">Mirage: ${esc(i.glamour)}</div>` : ""}</div>
+          ${i.glamour ? `<div class="muted small">Glamour: ${esc(i.glamour)}</div>` : ""}</div>
         <div class="gear-ilvl">${i.ilvl ? `<small>ilvl</small> ${i.ilvl}` : ""}${i.level ? `<small class="gear-lv">Level ${i.level}</small>` : ""}</div>
       </div>`).join("")}</div>
     <p class="muted small">${bisHas(jobCap) ? `<button class="ghost small-btn" data-bis="${esc(jobCap)}">Best gear: ${esc(jobCap)}</button> ` : ""} The Lodestone updates when you log out.</p>
@@ -3471,8 +3471,8 @@ function lunuleHtml() {
         : `<button class="ghost small" data-lu-send="spawned:${id}" title="It just spawned: tells the whole group">Spawned</button>`) : pop ? `<button class="ghost small" data-lu-reset="${id}" title="Clear">✕</button>`
         : `<button class="ghost small" data-lu-pop="${id}" title="It was just done: start the timer (${mob ? "1 h" : "2 h"})">Done!</button>`}</td></tr>`;
   };
-  return `<div class="bz-page"><p class="lu-links"><a class="ghost small" href="${OCCULT_TRACKER}" target="_blank" rel="noopener">Site Occult Tracker ↗</a>
-      <a class="ghost small" href="${XIV_SHINIES}" target="_blank" rel="noopener">Site XIV Shinies ↗</a></p>
+  return `<div class="bz-page"><p class="lu-links"><a class="ghost small" href="${OCCULT_TRACKER}" target="_blank" rel="noopener">Occult Tracker site ↗</a>
+      <a class="ghost small" href="${XIV_SHINIES}" target="_blank" rel="noopener">XIV Shinies site ↗</a></p>
     ${picCards(Object.entries(LUNULE_ZONES).map(([k, z]) => [k, z.name, PIC_LUNULE[k]]), "lu-zone", key, { label: "Zones", off: sync ? "Zone of the tracker you follow" : "" })}
     <div class="picker-row ocean-bar">
       ${lunuleState.follow ? "" : `<button class="ghost small" id="luClear" title="Reset everything for this island">🔄 New instance</button>`}
@@ -3503,7 +3503,7 @@ function lunuleHtml() {
         ${!tower ? `<div class="muted small">${sync ? "No tower recorded on this tracker yet." : "Enter when the instance opened or when the last tower ended."}</div>`
           : tower.open ? `<div class="ocean-big ok-text">in progress</div><div class="muted small">${tower.why}</div>` : `${tower.t > now ? `<div class="ocean-big">in ~${dur(tower.t - now)}</div><div class="muted small">around ${hhmm(tower.t)} · ${tower.why}</div>`
             : `<div class="ocean-big ok-text">can open now</div><div class="muted small">${tower.why}</div>`}`}
-        <div class="muted small">It opens with the ✨ Mirages weather. ${towerNeed}</div>
+        <div class="muted small">It opens with the ✨ Auroral Mirages weather. ${towerNeed}</div>
         ${sync ? (!canEdit ? "" : `<div class="bz-open"><button class="ghost small" data-lu-send="${tower?.open ? "dead" : "spawned"}:${LUNULE_TOWER_ID[key]}">${tower?.open ? "The tower just ended" : "The tower just opened"}</button></div>`)
         : `<div class="bz-open"><button class="ghost small" data-lu-set="open">The instance just opened</button>
           <button class="ghost small" data-lu-set="towerEnd">The tower just ended</button>
@@ -3521,7 +3521,7 @@ function lunuleHtml() {
     <details class="panel" id="luFates" ${lunuleState.fates ? "open" : ""}><summary><b>The island's other FATEs</b> <span class="muted small">boss, weakness and position</span></summary>
       <table class="ocean-table"><tbody>${LUNULE_FATES.filter((f) => f[1] === key).map(([, , name, boss, weak, x, y]) =>
         `<tr><td><b>${esc(name)}</b><div class="muted small">${esc(boss)} · ${lunuleWeak(weak)}</div></td><td class="muted small">${lunulePos(x, y)}</td></tr>`).join("")}</tbody></table></details>
-    <p class="muted small">${sync ? "A finished encounter can come back after about 2 h" : "“Done!” starts the timer: about 2 h"} for an encounter that comes on its own, 1 h for those triggered by killing monsters. These times are minimums and come from the Console Games wiki. ${sync ? "Times from the shared tracker (tracker.xivstats.com). The password is kept on this device and only sent to this site's server." : "Timers are kept on this device: to share with your group, follow a tracker from the site."} Weaknesses only matter for phantom job actions. During Mirages, the forecast weather is replaced.</p></div>`;
+    <p class="muted small">${sync ? "A finished encounter can come back after about 2 h" : "“Done!” starts the timer: about 2 h"} for an encounter that comes on its own, 1 h for those triggered by killing monsters. These times are minimums and come from the Console Games wiki. ${sync ? "Times from the shared tracker (tracker.xivstats.com). The password is kept on this device and only sent to this site's server." : "Timers are kept on this device: to share with your group, follow a tracker from the site."} Weaknesses only matter for phantom job actions. During Auroral Mirages, the forecast weather is replaced.</p></div>`;
 }
 function bindLunule($tab) {
   if (lunuleState.view === "jobs") return bindFantome($tab);
@@ -3791,7 +3791,7 @@ function housingHtml() {
   return `<div class="picker-row ocean-bar">
       <div class="muted small">🌍 ${esc(d.name)} · updated at ${new Date(housing.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</div>
       <div class="lynn-btns"><button class="ghost small" id="hsReload">↻ Refresh</button>
-        <a class="ghost small" href="https://zhu.codes/paissa?world=${housing.world.id}" target="_blank" rel="noopener">Site PaissaDB ↗</a></div>
+        <a class="ghost small" href="https://zhu.codes/paissa?world=${housing.world.id}" target="_blank" rel="noopener">PaissaDB site ↗</a></div>
     </div>
     <div class="kpis">
       <div class="kpi"><b>${num(d.num_open_plots)}</b><span>plots for sale</span></div>

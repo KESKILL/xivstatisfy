@@ -116,7 +116,7 @@ function gaCollHtml() {
   }
   const l = Object.entries(D.col).filter(([, c]) => gaUi.collLv === "all" || Math.floor((c[1] - 1) / 10) === +gaUi.collLv).sort((a, b) => b[1][1] - a[1][1] || b[1][8] - a[1][8]);
   return `${pick}<p class="muted small">Collectability to reach → scrips earned, for the three tiers.</p>
-    <div class="panel ga-zone">${l.map(([i, c]) => row(+i, `<div class="small">lv. ${c[1]}${c[2] !== c[1] ? ` at ${c[2]}` : ""} · ${gaScrip(c)}</div>`)).join("") || `<p class="muted">Nothing at this level.</p>`}</div>`;
+    <div class="panel ga-zone">${l.map(([i, c]) => row(+i, `<div class="small">lv. ${c[1]}${c[2] !== c[1] ? ` to ${c[2]}` : ""} · ${gaScrip(c)}</div>`)).join("") || `<p class="muted">Nothing at this level.</p>`}</div>`;
 }
 
 /* ----- Carnet de récolte ----- */

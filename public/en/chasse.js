@@ -43,7 +43,7 @@ function huWin(id, now = Date.now()) {
 const huWhen = (t) => `${new Date(t).toDateString() === new Date().toDateString() ? "" : new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric" }) + " "}${hhmm(t)}`;
 function huWinHtml(id) {
   const w = huD().s[id]?.[5]; if (!w) return ""; const n = huWin(id), now = Date.now(); if (!n) return `<div class="small muted">No good moment found in the next 60 days.</div>`;
-  return n.start <= now ? `<div class="small"><span class="tag ok">Conditions met</span> ${inTxt(n.end - now)} left</div>` : `<div class="small">🕐 Next good moment: <b>${huWhen(n.start)}</b> at ${hhmm(n.end)} (in ${inTxt(n.start - now)})</div>`;
+  return n.start <= now ? `<div class="small"><span class="tag ok">Conditions met</span> ${inTxt(n.end - now)} left</div>` : `<div class="small">🕐 Next good moment: <b>${huWhen(n.start)}</b> to ${hhmm(n.end)} (in ${inTxt(n.start - now)})</div>`;
 }
 
 /* ----- Récompenses (relevées sur FFXIV Hunt, noms et images du jeu) ----- */

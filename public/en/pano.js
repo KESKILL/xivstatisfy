@@ -99,7 +99,7 @@ function quetesHtml() {
   const list = all.filter((b) => (nq || b.cat === bqUi.cat) && (bqUi.show === "all" || (bqUi.show === "done") === b.done) && (bqUi.show !== "todo" || b.ok) && (!nq || norm([b.unl, ...b.q.flatMap((q) => [q[2], q[5], q[6]])].join(" ")).includes(nq))).sort((a, b) => a.lv - b.lv);
   const [fight, craft] = bqLevels();
   return picCards(BQ_CATS.map(([k, l, i]) => { const x = of(k); return [k, l, i, `${x.filter((b) => b.done).length} / ${x.length}`]; }), "bq-cat", nq ? "" : bqUi.cat, { label: "Themes" })
-    + `<div class="toolbar"><input id="bqQ" type="search" placeholder="Mirage, Alexander, Hildibrand…" aria-label="Search for a quest" value="${esc(bqUi.q)}">
+    + `<div class="toolbar"><input id="bqQ" type="search" placeholder="Glamour, Alexander, Hildibrand…" aria-label="Search for a quest" value="${esc(bqUi.q)}">
       <select id="bqShow" aria-label="Show">${[["todo", "To do at my level"], ["missing", "Everything left"], ["done", "Already done"], ["all", "All"]].map(([k, l]) => `<option value="${k}" ${k === bqUi.show ? "selected" : ""}>${l}</option>`).join("")}</select></div>
     <p class="muted small">These quests unlock something in the game. Those the app finds on its own are already marked; tick the others. Your level: ${fight} in combat, ${craft} in crafting and gathering.</p>
     <div class="bq-list">${list.map((b) => `<article class="panel bq ${b.done ? "done" : ""}">

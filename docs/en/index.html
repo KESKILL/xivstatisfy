@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XIVStatisfy, the fan-made app for Final Fantasy XIV</title>
+<meta name="description" content="Collections, jobs, items, hunts and guides for your Final Fantasy XIV character. Free, for Windows and Android.">
+<meta property="og:title" content="XIVStatisfy"><meta property="og:description" content="Follow your Final Fantasy XIV character: collections, jobs, items, hunts and guides.">
+<meta property="og:image" content="https://keskill.github.io/xivstatisfy/images/en/apercu.jpg">
+<link rel="alternate" hreflang="fr" href="https://keskill.github.io/xivstatisfy/"><link rel="alternate" hreflang="en" href="https://keskill.github.io/xivstatisfy/en/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+:root { --bg: #0f1420; --panel: #182033; --line: #2b3550; --text: #e8ebf3; --muted: #a3adc4; --gold: #d9b25f; --title: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+* { box-sizing: border-box; } html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--gold); } img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.w { width: min(1180px, 100% - 40px); margin: auto; }
+header { padding: 64px 0 0; background: radial-gradient(900px 420px at 72% 0, #2a3357 0, transparent 70%); }
+.brand { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; } .brand img { width: 54px; border: 0; }
+h1, h2 { font-family: var(--title); line-height: 1.15; text-wrap: balance; } h1 { font-size: clamp(36px, 6vw, 60px); margin: 0; }
+.v { border: 1px solid var(--gold); color: var(--gold); border-radius: 20px; padding: 2px 12px; font-size: 15px; white-space: nowrap; }
+.lead { font-size: clamp(18px, 2.4vw, 22px); max-width: 36em; margin: 18px 0 26px; color: var(--text); }
+.lang { margin-left: auto; display: flex; gap: 4px; font-size: 15px; } .lang a, .lang b { padding: 5px 12px; border-radius: 8px; text-decoration: none; } .lang b { background: var(--panel); border: 1px solid var(--line); }
+.btn.b2 { background: none; border: 1px solid var(--gold); color: var(--gold); } .btn.b2:hover { background: var(--panel); }
+.go { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 44px; }
+.btn { background: var(--gold); color: #17130a; font-weight: 600; text-decoration: none; padding: 13px 24px; border-radius: 10px; } .btn:hover { background: #e8c67a; }
+:focus-visible { outline: 3px solid #7fc4ff; outline-offset: 3px; } .muted { color: var(--muted); }
+.f { display: grid; grid-template-columns: 5fr 8fr; gap: 44px; align-items: center; padding: 46px 0; } .f:nth-child(even) > div { order: 2; }
+.f h2 { font-size: clamp(25px, 3.2vw, 34px); margin: 0 0 12px; } .f p { margin: 0; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 30px clamp(20px, 4vw, 44px); margin: 40px 0; } .box h2 { margin: 0 0 12px; font-size: 28px; }
+ul.also { columns: 3 230px; column-gap: 34px; padding-left: 20px; margin: 0; } .also li { break-inside: avoid; margin-bottom: 6px; } li::marker { color: var(--gold); }
+footer { border-top: 1px solid var(--line); padding: 28px 0 46px; margin-top: 40px; font-size: 15px; }
+@media (max-width: 800px) { header { padding-top: 38px; } .f { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 0; } .f:nth-child(even) > div { order: 0; } }
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="brand"><img src="../icon.svg" alt=""><h1>XIVStatisfy</h1><span class="v">beta 1.2</span><nav class="lang" aria-label="Language"><a href="../" lang="fr" onclick="try{localStorage.setItem('pageLangue','fr')}catch{}">Français</a><b aria-current="page">English</b></nav></div>
+  <p class="lead">Your Final Fantasy XIV character, what they have unlocked and what is left to do, all in one app, in English or French.</p>
+  <div class="go"><a class="btn" href="https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy-Installation.exe">Download for Windows</a><a class="btn b2" href="https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy.apk">Download for Android</a><a href="https://github.com/KESKILL/xivstatisfy">See the code on GitHub</a><span class="muted">Free. Windows 10 or 11 (35 MB), Android 7 or later (39 MB).</span></div>
+  <img src="../images/en/apercu.jpg" width="1280" height="800" alt="A character overview: portrait, player level and collections">
+</div></header>
+<main class="w">
+  <div>
+    <section class="f"><div><h2>Your collections, and how to finish them</h2><p>Mounts, minions, achievements, relics, hairstyles, Triple Triad cards. You see what you have and what is missing, and every item explains how to get it.</p></div><img src="../images/en/collections.jpg" width="1280" height="800" loading="lazy" alt="The mount collection, with owned mounts in color"></section>
+    <section class="f"><div><h2>The right gear for every job</h2><p>The level and item level of what you wear, the pieces to replace first, and the best sets for every job, crafters and gatherers included.</p></div><img src="../images/en/jobs.jpg" width="1280" height="800" loading="lazy" alt="Gear worn, with the item level of each piece"></section>
+    <section class="f"><div><h2>Any item in the game</h2><p>Where to buy it, what to trade for it, how to craft it, and its market price on your world. If the game is installed on your PC, you also see the 3D model.</p></div><img src="../images/en/objets.jpg" width="1280" height="800" loading="lazy" alt="A sword with its level, item level and 3D model"></section>
+    <section class="f"><div><h2>Hunts without the search</h2><p>Spawn points on the map, the next good window and the rewards. Treasure maps, vistas and quests are right next to it.</p></div><img src="../images/en/chasse.jpg" width="1280" height="800" loading="lazy" alt="Spawn points of a hunt mark on the map"></section>
+    <section class="f"><div><h2>Guides for everything</h2><p>Getting started, gearing up at level 100, earning gil, finishing a relic step by step.</p></div><img src="../images/en/guides.jpg" width="1280" height="800" loading="lazy" alt="The list of guides, sorted by theme"></section>
+    <section class="f"><div><h2>Eureka, Bozja and the Occult Crescent</h2><p>The guide, timers, quests, actions and rewards of each zone, with coordinates.</p></div><img src="../images/en/guide.jpg" width="1280" height="800" loading="lazy" alt="The Eureka guide"></section>
+    <section class="f"><div><h2>A profile with your player level</h2><p>It goes up with your jobs, collections and fights. You choose the items you want to show off.</p></div><img src="../images/en/profil.jpg" width="1280" height="800" loading="lazy" alt="A player profile, with its level and badges"></section>
+  </div>
+  <section class="box"><h2>And more</h2><ul class="also"><li>The whole app in English and French</li><li>Automatic updates on PC</li><li>FF Logs fights and scores, with your own key</li><li>Fight strats and timelines</li><li>Crafting simulator</li><li>Gathering and ocean fishing</li><li>Submarines and retainers</li><li>Island Sanctuary</li><li>Cosmic Exploration</li><li>Deep Dungeons</li><li>Mini Cactpot and Wondrous Tails</li><li>Weekly checklist</li><li>Themes and colors to choose from</li></ul></section>
+  <section class="box"><h2>Good to know before installing</h2>
+    <p>3D models are not included: the app reads them from your game, without changing anything. Without the game, everything else works.</p>
+    <p>Your settings and FF Logs key stay on your device. The app needs an internet connection and, on PC, Microsoft Edge or Chrome.</p>
+    <p>The program is not signed: Windows may show an “unknown publisher” warning.</p>
+    <p>On Android, the phone asks you to allow the installation because the app doesn't come from the Play Store. It works without a PC. 3D models and the Live tab are Windows only.</p></section>
+</main>
+<footer><div class="w muted">Made by <a href="https://eu.finalfantasyxiv.com/lodestone/character/62931311/">Cheeki Breeki [Lich]</a>. <a href="https://github.com/KESKILL/xivstatisfy/blob/main/CREDITS.md">Data credits</a>.<br>FINAL FANTASY XIV © SQUARE ENIX. A non-commercial fan project, neither affiliated with nor endorsed by Square Enix.</div></footer>
+</body>
+</html>

@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XIVStatisfy, l'appli de fans pour Final Fantasy XIV</title>
-<meta name="description" content="Collections, jobs, objets, chasse et guides en français pour ton personnage de Final Fantasy XIV. Gratuite, pour Windows.">
+<meta name="description" content="Collections, jobs, objets, chasse et guides en français pour ton personnage de Final Fantasy XIV. Gratuite, pour Windows et Android.">
 <meta property="og:title" content="XIVStatisfy"><meta property="og:description" content="Suis ton personnage de Final Fantasy XIV : collections, jobs, objets, chasse et guides en français.">
 <meta property="og:image" content="https://keskill.github.io/xivstatisfy/images/apercu.jpg">
+<link rel="alternate" hreflang="en" href="https://keskill.github.io/xivstatisfy/en/"><link rel="alternate" hreflang="fr" href="https://keskill.github.io/xivstatisfy/">
+<script>try { const l = localStorage.getItem("pageLangue") || (/^fr/i.test(navigator.language) ? "fr" : "en"); if (l === "en") location.replace("en/"); } catch { /* la page reste en français */ }</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root { --bg: #0f1420; --panel: #182033; --line: #2b3550; --text: #e8ebf3; --muted: #a3adc4; --gold: #d9b25f; --title: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
@@ -14,10 +16,12 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Seg
 a { color: var(--gold); } img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .w { width: min(1180px, 100% - 40px); margin: auto; }
 header { padding: 64px 0 0; background: radial-gradient(900px 420px at 72% 0, #2a3357 0, transparent 70%); }
-.brand { display: flex; align-items: center; gap: 14px; } .brand img { width: 54px; border: 0; }
+.brand { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; } .brand img { width: 54px; border: 0; }
 h1, h2 { font-family: var(--title); line-height: 1.15; text-wrap: balance; } h1 { font-size: clamp(36px, 6vw, 60px); margin: 0; }
 .v { border: 1px solid var(--gold); color: var(--gold); border-radius: 20px; padding: 2px 12px; font-size: 15px; white-space: nowrap; }
 .lead { font-size: clamp(18px, 2.4vw, 22px); max-width: 36em; margin: 18px 0 26px; color: var(--text); }
+.lang { margin-left: auto; display: flex; gap: 4px; font-size: 15px; } .lang a, .lang b { padding: 5px 12px; border-radius: 8px; text-decoration: none; } .lang b { background: var(--panel); border: 1px solid var(--line); }
+.btn.b2 { background: none; border: 1px solid var(--gold); color: var(--gold); } .btn.b2:hover { background: var(--panel); }
 .go { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 44px; }
 .btn { background: var(--gold); color: #17130a; font-weight: 600; text-decoration: none; padding: 13px 24px; border-radius: 10px; } .btn:hover { background: #e8c67a; }
 :focus-visible { outline: 3px solid #7fc4ff; outline-offset: 3px; } .muted { color: var(--muted); }
@@ -31,10 +35,9 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 46px; margin-top: 40
 </head>
 <body>
 <header><div class="w">
-  <div class="brand"><img src="icon.svg" alt=""><h1>XIVStatisfy</h1><span class="v">bêta 1.2</span></div>
+  <div class="brand"><img src="icon.svg" alt=""><h1>XIVStatisfy</h1><span class="v">bêta 1.2</span><nav class="lang" aria-label="Langue"><b aria-current="page">Français</b><a href="en/" lang="en" onclick="try{localStorage.setItem('pageLangue','en')}catch{}">English</a></nav></div>
   <p class="lead">Ton personnage de Final Fantasy XIV, ce qu'il a débloqué et ce qu'il te reste à faire, dans une seule appli en français ou en anglais.</p>
-  <p class="muted" lang="en">Also in English: collections, jobs, items, hunts and guides for your Final Fantasy XIV character.</p>
-  <div class="go"><a class="btn" href="https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy-Installation.exe">Télécharger pour Windows</a><a href="https://github.com/KESKILL/xivstatisfy">Voir le code sur GitHub</a><span class="muted">Gratuit, 31 Mo, Windows 10 ou 11</span></div>
+  <div class="go"><a class="btn" href="https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy-Installation.exe">Télécharger pour Windows</a><a class="btn b2" href="https://github.com/KESKILL/xivstatisfy/releases/latest/download/XIVStatisfy.apk">Télécharger pour Android</a><a href="https://github.com/KESKILL/xivstatisfy">Voir le code sur GitHub</a><span class="muted">Gratuit. Windows 10 ou 11 (35 Mo), Android 7 ou plus récent (39 Mo).</span></div>
   <img src="images/apercu.jpg" width="1280" height="800" alt="L'aperçu d'un personnage : portrait, niveau de joueur et collections">
 </div></header>
 <main class="w">
@@ -47,11 +50,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 46px; margin-top: 40
     <section class="f"><div><h2>Eurêka, Bozja et Lunule</h2><p>Le guide, les minuteurs, les quêtes, les actions et les récompenses de chaque zone, avec les coordonnées.</p></div><img src="images/guide.jpg" width="1280" height="800" loading="lazy" alt="Le guide d'Eurêka"></section>
     <section class="f"><div><h2>Un profil avec ton niveau de joueur</h2><p>Il monte avec tes jobs, tes collections et tes combats. Tu choisis les objets que tu veux mettre en avant.</p></div><img src="images/profil.jpg" width="1280" height="800" loading="lazy" alt="Un profil de joueur, avec son niveau et ses distinctions"></section>
   </div>
-  <section class="box"><h2>Et aussi</h2><ul class="also"><li>Toute l'appli en anglais, à choisir dans les paramètres</li><li>Combats et scores FF Logs, avec ta propre clé</li><li>Strats et timelines des combats</li><li>Simulateur d'artisanat</li><li>Récolte et pêche en mer</li><li>Sous-marins et servants</li><li>Félicité insulaire</li><li>Exploration cosmique</li><li>Donjons sans fond</li><li>Mini cactpot et carnet de Khloé</li><li>Checklist de la semaine</li><li>Thèmes et couleurs au choix</li></ul></section>
+  <section class="box"><h2>Et aussi</h2><ul class="also"><li>Toute l'appli en français et en anglais</li><li>Mises à jour automatiques sur PC</li><li>Combats et scores FF Logs, avec ta propre clé</li><li>Strats et timelines des combats</li><li>Simulateur d'artisanat</li><li>Récolte et pêche en mer</li><li>Sous-marins et servants</li><li>Félicité insulaire</li><li>Exploration cosmique</li><li>Donjons sans fond</li><li>Mini cactpot et carnet de Khloé</li><li>Checklist de la semaine</li><li>Thèmes et couleurs au choix</li></ul></section>
   <section class="box"><h2>À savoir avant d'installer</h2>
     <p>Les modèles 3D ne sont pas livrés : l'appli les lit dans ton jeu, sans rien y changer. Sans le jeu, tout le reste marche.</p>
-    <p>Tes réglages et ta clé FF Logs restent sur ton PC. L'appli a besoin d'internet et de Microsoft Edge ou Chrome.</p>
-    <p>Le programme n'est pas signé : Windows peut afficher un avertissement « éditeur inconnu ».</p></section>
+    <p>Tes réglages et ta clé FF Logs restent sur ton appareil. L'appli a besoin d'internet et, sur PC, de Microsoft Edge ou Chrome.</p>
+    <p>Le programme n'est pas signé : Windows peut afficher un avertissement « éditeur inconnu ».</p>
+    <p>Sur Android, le téléphone demande d'autoriser l'installation, car l'appli ne vient pas du Play Store. Elle marche sans PC. Les modèles 3D et l'onglet Live restent sur Windows.</p></section>
 </main>
 <footer><div class="w muted">Créée par <a href="https://fr.finalfantasyxiv.com/lodestone/character/62931311/">Cheeki Breeki [Lich]</a>. <a href="https://github.com/KESKILL/xivstatisfy/blob/main/CREDITS.md">Crédits des données</a>.<br>FINAL FANTASY XIV © SQUARE ENIX. Projet de fans, sans but commercial, ni affilié à Square Enix ni approuvé par elle.</div></footer>
 </body>

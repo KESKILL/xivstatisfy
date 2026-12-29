@@ -11,7 +11,7 @@ const pages = (de, a) => fs.cpSync(path.join(de, "public"), path.join(a, "public
 // Le dossier du dépôt garde son .git d'une fois sur l'autre
 if (fs.existsSync(DEPOT)) for (const f of fs.readdirSync(DEPOT)) if (f !== ".git") fs.rmSync(path.join(DEPOT, f), { recursive: true });
 fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
-copie(SRC, DEPOT, [...APPLI, ".gitignore", "README.md", "CREDITS.md", "render.yaml", ...["Lanceur.cs", "Installateur.cs", "Desinstaller.cs", "outils.js", "installer.js", "construire.js", "LICENCE-node.txt"].map((f) => "app-pc/" + f)]);
+copie(SRC, DEPOT, [...APPLI, ".gitignore", "README.md", "README.en.md", "CREDITS.md", "render.yaml", ...["Lanceur.cs", "Installateur.cs", "Desinstaller.cs", "outils.js", "installer.js", "construire.js", "LICENCE-node.txt"].map((f) => "app-pc/" + f)]);
 pages(SRC, DEPOT);
 for (const d of ["android", ".github"]) fs.cpSync(path.join(SRC, d), path.join(DEPOT, d), { recursive: true, filter: (f) => !/[\\/](build|\.gradle|libnode)$/.test(f) }); // appli Android, fabriquée par GitHub
 fs.cpSync(path.join(SRC, "docs"), path.join(DEPOT, "docs"), { recursive: true }); // la page de présentation et ses images

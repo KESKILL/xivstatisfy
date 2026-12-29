@@ -15,7 +15,7 @@ function loadToolData(name) {
 }
 const dataWait = (x) => x.err ? `<p class="error">Unreadable data: ${esc(x.err)}</p>` : `<p class="loading">Loading data…</p>`;
 // Lien vers le site d'origine d'un outil refait
-const siteLink = (url, name) => `<p><a class="ghost small" href="${url}" target="_blank" rel="noopener">Site ${name} ↗</a></p>`;
+const siteLink = (url, name) => `<p><a class="ghost small" href="${url}" target="_blank" rel="noopener">${name} site ↗</a></p>`;
 const whenTxt = (ms) => new Date(ms).toLocaleString("en-GB", { ...(new Date(ms).toDateString() === new Date().toDateString() ? {} : { weekday: "short", day: "numeric", month: "short" }), hour: "2-digit", minute: "2-digit" });
 const inTxt = (ms) => ms < 60e3 ? "less than a minute" : ms > 86400e3 ? `${Math.floor(ms / 86400e3)} j ${Math.floor(ms % 86400e3 / 3600e3)} h` : dur(ms);
 
@@ -462,7 +462,7 @@ function cactpotHtml() {
     <div class="kh-wrap"><div><div class="kh-grid cp-grid">${cells.map((c, i) => `<button data-cp="${i}" class="${best(i) ? "best" : ""} ${i === sel ? "sel" : ""}" ${done && !c ? "disabled" : ""} aria-label="Row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1}${c ? ": " + c : ""}${best(i) ? ", recommended" : ""}">${c || ""}</button>`).join("")}</div>
       ${done ? "" : `<div class="cp-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<button class="ghost" data-cp-n="${k}" ${sel < 0 || cells.includes(k) ? "disabled" : ""}>${k}</button>`).join("")}</div>`}</div>
     <div>${done ? `<p><b>${esc(tied.map((l) => l.name).join(" or "))}</b>: ${gil(lines[0].avg)} points on average</p>
-        <table class="hs-table"><thead><tr><th>Line</th><th>Medium</th><th>From … to …</th></tr></thead><tbody>${lines.map((l) => `<tr><td>${l.name}</td><td><b class="${tied.includes(l) ? "ok-text" : ""}">${gil(l.avg)}</b></td><td class="muted">${l.min === l.max ? gil(l.min) : `${gil(l.min)} at ${gil(l.max)}`}</td></tr>`).join("")}</tbody></table>`
+        <table class="hs-table"><thead><tr><th>Line</th><th>Medium</th><th>From … to …</th></tr></thead><tbody>${lines.map((l) => `<tr><td>${l.name}</td><td><b class="${tied.includes(l) ? "ok-text" : ""}">${gil(l.avg)}</b></td><td class="muted">${l.min === l.max ? gil(l.min) : `${gil(l.min)} to ${gil(l.max)}`}</td></tr>`).join("")}</tbody></table>`
       : solved ? `<p>Playing at best: <b>${gil(solved.ev)}</b> points on average.</p>` : ""}
       <p><button class="ghost small" id="cpClear">New ticket</button></p></div></div>
     <p class="muted small">To correct a number, click its spot: it is cleared. You can play 3 tickets a day.</p>
