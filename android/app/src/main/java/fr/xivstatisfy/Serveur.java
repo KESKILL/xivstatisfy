@@ -2,7 +2,6 @@ package fr.xivstatisfy;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.system.Os;
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -15,7 +14,7 @@ final class Serveur {
   static final String ADRESSE = "http://localhost:" + PORT + "/";
   private static boolean lance;
 
-  static native int demarrer(String[] args);
+  static native int demarrer(String[] reglages, String[] args);
 
   static synchronized void lancer(Context c) throws Exception {
     if (lance) return;
@@ -23,14 +22,11 @@ final class Serveur {
     File appli = new File(c.getFilesDir(), "appli"), donnees = new File(c.getFilesDir(), "donnees");
     installer(c, appli);
     donnees.mkdirs();
-    Os.setenv("PORT", "" + PORT, true);
-    Os.setenv("HOST", "127.0.0.1", true);
-    Os.setenv("DATA_DIR", donnees.getPath(), true);
-    Os.setenv("HOME", c.getFilesDir().getPath(), true);
-    Os.setenv("TMPDIR", c.getCacheDir().getPath(), true);
+    // Donnés par le code natif : quand Android fait tourner l'appli sur un autre processeur, ceux posés d'ici n'arrivent pas au serveur
+    String[] reglages = { "PORT=" + PORT, "HOST=127.0.0.1", "DATA_DIR=" + donnees.getPath(), "HOME=" + c.getFilesDir().getPath(), "TMPDIR=" + c.getCacheDir().getPath() };
     System.loadLibrary("node");
     System.loadLibrary("pont");
-    Thread t = new Thread(null, () -> demarrer(new String[] { "node", new File(appli, "server.js").getPath() }), "node", 8 << 20);
+    Thread t = new Thread(null, () -> demarrer(reglages, new String[] { "node", new File(appli, "server.js").getPath() }), "node", 8 << 20);
     t.start();
   }
 

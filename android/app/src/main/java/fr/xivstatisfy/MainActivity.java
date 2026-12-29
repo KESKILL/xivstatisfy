@@ -75,7 +75,7 @@ public class MainActivity extends Activity {
       try {
         Serveur.lancer(getApplicationContext());
         long fin = System.currentTimeMillis() + 40000;
-        while (!Serveur.pret()) { if (System.currentTimeMillis() > fin) throw new Exception("délai dépassé"); Thread.sleep(150); }
+        while (!Serveur.pret()) { if (System.currentTimeMillis() > fin) throw new Exception(fr ? "délai dépassé" : "timed out"); Thread.sleep(150); }
       } catch (Throwable e) { err = String.valueOf(e.getMessage()); android.util.Log.e("XIVStatisfy", "démarrage", e); }
       String x = err;
       runOnUiThread(() -> {
