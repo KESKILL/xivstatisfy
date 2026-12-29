@@ -30,6 +30,8 @@ async function js(code) {
     adb("install", "android/app/build/outputs/apk/release/app-release.apk"); adb("logcat", "-c");
     const t = Date.now(); adb("shell", "am", "start", "-n", PKG + "/.MainActivity"); await page();
     test("ouverture", true, Math.round((Date.now() - t) / 1000) + " s"); await dors(4); photo("1-accueil");
+    // Rien ne doit dépasser du premier écran, même caché par la fenêtre
+    test("recherche dans l'écran", await js("return document.querySelector('#searchForm') && [...document.querySelectorAll('.search, .search *')].every(e => e.getBoundingClientRect().right <= innerWidth + 1)"));
     test("titre", await js("return document.title") === "XIVStatisfy");
     test("anglais sur un téléphone en anglais", await js("return location.pathname + document.documentElement.lang") === "/en/en");
     await js(`selectChar("62931311"); for (let i = 0; i < 60 && state.char?.id != "62931311"; i++) await new Promise(r => setTimeout(r, 500));`);

@@ -373,7 +373,7 @@ code { background: var(--panel-2); padding: 1px 6px; border-radius: 4px; font-si
   .overview { grid-template-columns: 1fr; grid-template-areas: "info" "coll" "side"; }
   .ov-side { grid-template-columns: 1fr; }
   .portrait { max-width: 260px; margin: 0 auto; }
-  .search form { grid-template-columns: 1fr 1fr; }
+  .search form { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } .search form input { width: 100%; min-width: 0; }
   .search form button { grid-column: span 2; }
   .inline-form { grid-template-columns: 1fr 1fr; }
   .inline-form button { grid-column: span 2; }
