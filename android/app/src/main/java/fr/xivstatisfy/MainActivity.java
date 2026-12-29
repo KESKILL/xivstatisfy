@@ -88,6 +88,9 @@ public class MainActivity extends Activity {
 
   /** Ce que la page peut demander au téléphone : enregistrer une sauvegarde, là où le joueur le choisit. */
   private final class Pont {
+    @JavascriptInterface public String version() {
+      try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
+    }
     @JavascriptInterface public void enregistrer(String nom, String texte) {
       runOnUiThread(() -> {
         aEcrire = texte;

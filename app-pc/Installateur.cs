@@ -9,6 +9,7 @@ using System.IO.Compression;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -104,9 +105,29 @@ static class Installateur {
     return F;
   }
 
+  // Demandée par l'appli elle-même : on attend qu'elle soit fermée, on remplace ses fichiers, puis on la rouvre. Le dossier du jeu déjà choisi est gardé.
+  static int MettreAJour(string dir, int pid) {
+    int code = 0; if (!Nous(dir)) return 1;
+    try { using (var p = Process.GetProcessById(pid)) p.WaitForExit(20000); } catch { }
+    // Tant que les fichiers changent, l'appli attend si on clique sur son icône
+    var mx = new Mutex(false, "XIVStatisfyLanceur"); bool pris = false; try { pris = mx.WaitOne(20000); } catch (AbandonedMutexException) { pris = true; }
+    try {
+      string ou = null; try { using (var k = Registry.CurrentUser.OpenSubKey(CLE)) if (k != null) ou = k.GetValue("InstallLocation") as string; } catch { }
+      Installer(dir, File.Exists(Path.Combine(dir, "jeu.txt")) ? null : Trouver(), false, false, string.Equals(ou, dir, StringComparison.OrdinalIgnoreCase), p => { });
+      try { File.Delete(Path.Combine(dir, "maj.txt")); } catch { }
+    } catch (Exception e) { code = 1; MessageBox.Show(T("La mise à jour n'a pas marché : ", "The update didn't work: ") + e.Message, NOM, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+    if (pris) mx.ReleaseMutex(); mx.Dispose();
+    try { Process.Start(new ProcessStartInfo(Path.Combine(dir, "XIVStatisfy.exe"), "/sans-maj") { UseShellExecute = false, WorkingDirectory = dir }); } catch { }
+    // Ce programme a été téléchargé dans un dossier à lui, qui s'efface ensuite
+    var d = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\'); if (Regex.IsMatch(Path.GetFileName(d), "^XIVStatisfy-[0-9a-f]{32}$"))
+      Process.Start(new ProcessStartInfo("cmd.exe", "/c ping -n 3 127.0.0.1 >nul & del \"" + Application.ExecutablePath + "\" & rd \"" + d + "\"") { CreateNoWindow = true, UseShellExecute = false, WorkingDirectory = Path.GetTempPath() });
+    return code;
+  }
+
   [STAThread] static int Main(string[] a) {
-    Application.EnableVisualStyles(); string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), NOM); bool silence = false, simple = false;
-    foreach (var x in a) { if (x.StartsWith("/dossier=")) dir = x.Substring(9); else if (x == "/silencieux") silence = true; else if (x == "/sans-raccourci") simple = true; }
+    Application.EnableVisualStyles(); string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), NOM); bool silence = false, simple = false; int maj = 0;
+    foreach (var x in a) { if (x.StartsWith("/dossier=")) dir = x.Substring(9); else if (x == "/silencieux") silence = true; else if (x == "/sans-raccourci") simple = true; else if (x.StartsWith("/mise-a-jour=")) int.TryParse(x.Substring(13), out maj); }
+    if (maj > 0) return MettreAJour(dir, maj);
     if (!silence) { Application.Run(Fenetre(dir)); return 0; }
     try { Installer(Cible(dir), Trouver(), !simple, !simple, !simple, p => { }); return 0; } catch (Exception e) { File.WriteAllText(Path.Combine(Path.GetTempPath(), "xivstatisfy-installation.txt"), e.ToString()); return 1; }
   }

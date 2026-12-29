@@ -17,7 +17,7 @@ $o = New-Object IO.MemoryStream; $w = New-Object IO.BinaryWriter $o; $w.Write([u
 for ($i=0; $i -lt $sizes.Count; $i++) { $s = [byte]($sizes[$i] % 256); $w.Write($s); $w.Write($s); $w.Write([byte]0); $w.Write([byte]0); $w.Write([uint16]1); $w.Write([uint16]32); $w.Write([uint32]$imgs[$i].Length); $w.Write([uint32]$off); $off += $imgs[$i].Length }
 foreach ($d in $imgs) { $w.Write([byte[]]$d) }; $w.Flush(); [IO.File]::WriteAllBytes(${q(ico)}, $o.ToArray())`);
 }
-const compiler = (src, exe, ico, plus = []) => execFileSync(CSC, ["/nologo", "/codepage:65001", "/target:winexe", "/optimize", `/win32icon:${ico}`, "/r:System.Windows.Forms.dll", "/r:System.Drawing.dll", `/out:${exe}`, path.join(__dirname, src), ...plus], { stdio: ["ignore", "inherit", "inherit"] });
+const compiler = (src, exe, ico, plus = []) => execFileSync(CSC, ["/nologo", "/codepage:65001", "/target:winexe", "/optimize", `/win32icon:${ico}`, "/r:System.Windows.Forms.dll", "/r:System.Drawing.dll", "/r:System.Web.Extensions.dll", `/out:${exe}`, path.join(__dirname, src), ...plus], { stdio: ["ignore", "inherit", "inherit"] });
 // Les fichiers de l'appli elle-même, sans clé, sans données et sans réglages
 const APPLI = ["server.js", "niveau.js", "social.js", "serveur-langue.js", "jeu3d.js", "package.json", "update-strats.js"];
 module.exports = { ps, q, icone, compiler, APPLI };

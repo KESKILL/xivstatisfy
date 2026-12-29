@@ -39,6 +39,11 @@ async function js(code) {
       const o = await js(`guideGo(${JSON.stringify(v)}); await new Promise(r => setTimeout(r, 2000)); return [document.documentElement.scrollWidth - innerWidth, document.getElementById("app").innerText.length]`);
       test(v, o[0] <= 0 && o[1] > 80, o.join(" / ")); photo("3-" + v.replace(":", "-"));
     }
+    // Une version plus récente (inventée ici) doit être annoncée, puis se taire si on dit plus tard
+    const faire = (n) => js(`const vrai = window.fetch; window.fetch = async (u, o) => u === MAJ_URL ? new Response(JSON.stringify({ tag_name: "v${n}", assets: [{ name: "XIVStatisfy.apk", browser_download_url: MAJ_DL + "v${n}/XIVStatisfy.apk" }] })) : vrai(u, o); await majCheck(); window.fetch = vrai; scrollTo(0, 0); return [document.querySelectorAll(".maj").length, document.documentElement.scrollWidth - innerWidth].join()`);
+    test("pas d'avis pour une version plus ancienne", await faire("1.0.0") === "0,0");
+    test("avis de nouvelle version", await faire("99.0.0") === "1,0"); photo("5-maj");
+    await js('document.querySelector(".maj button").click()'); test("plus tard", await faire("99.0.0") === "0,0");
     // Passage au français dans les réglages : la page se recharge, le personnage reste
     await js("setTimeout(() => rgLang('fr'), 300)"); await dors(6);
     test("passage au français", await js("return location.pathname + document.documentElement.lang") === "/fr");

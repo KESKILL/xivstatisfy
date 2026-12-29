@@ -39,7 +39,7 @@ function ambSet() {
 // Le personnage qui a créé l'appli : une étoile à côté de son nom, pour tout le monde
 const AUTEUR = { id: "62931311", name: "Cheeki Breeki", world: "Lich" };
 const starHtml = (id) => String(id) === AUTEUR.id ? `<span class="au-star" role="img" tabindex="0" aria-label="Créateur de l'appli" title="Créateur de l'appli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></span>` : "";
-const VERSION = "bêta 1.1";
+const VERSION = "bêta 1.2";
 const creditsHtml = () => `<section class="panel au-cred"><h2>Crédits</h2>
   <p>XIVStatisfy ${VERSION}, créée par <a href="https://fr.finalfantasyxiv.com/lodestone/character/${AUTEUR.id}/" target="_blank" rel="noopener"><b>${AUTEUR.name} [${AUTEUR.world}]</b></a> ${starHtml(AUTEUR.id)}</p>
   <p class="muted small">Avec les données de Teamcraft, wtfdig, ffxiv-huntmaps-maker et HuntHelper (licence MIT), du Lodestone, de FFXIV Collect, de FF Logs, de XIVAPI et d'Universalis. Les autres sites sont cités sur les pages qui les utilisent.</p>

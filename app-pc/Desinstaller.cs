@@ -17,7 +17,7 @@ static class Desinstaller {
       if (MessageBox.Show(T("Désinstaller XIVStatisfy ?", "Uninstall XIVStatisfy?"), nom, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
       tout = MessageBox.Show(T("Supprimer aussi tes données (réglages, notes, photos, clé FF Logs) ?\n\nC'est définitif. Réponds Non pour les garder.", "Also delete your data (settings, notes, photos, FF Logs key)?\n\nThis can't be undone. Answer No to keep it."), nom, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
     }
-    foreach (var f in new[] { "server.js", "niveau.js", "social.js", "serveur-langue.js", "jeu3d.js", "package.json", "update-strats.js", "node.exe", "icone.ico", "XIVStatisfy.exe", "CREDITS.md", "LICENCE-node.txt", "jeu.txt", "erreurs.log" }) Fichier(Path.Combine(dir, f));
+    foreach (var f in new[] { "server.js", "niveau.js", "social.js", "serveur-langue.js", "jeu3d.js", "package.json", "update-strats.js", "node.exe", "icone.ico", "XIVStatisfy.exe", "CREDITS.md", "LICENCE-node.txt", "jeu.txt", "maj.txt", "erreurs.log" }) Fichier(Path.Combine(dir, f));
     Dossier(Path.Combine(dir, "public"));
     if (tout) { foreach (var f in new[] { "config.json", "occult.txt", ".quetes-act.json" }) Fichier(Path.Combine(dir, f)); Dossier(Path.Combine(dir, "data")); Dossier(Path.Combine(dir, "profil")); }
     // Les raccourcis et l'inscription dans Windows, seulement s'ils visent ce dossier

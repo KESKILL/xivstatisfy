@@ -1,6 +1,6 @@
 {
   "name": "xivstatisfy",
-  "version": "1.1.0-beta",
+  "version": "1.2.0-beta",
   "private": true,
   "description": "Stats FF14 : personnage, collections, jobs, FF Logs, strats",
   "scripts": {

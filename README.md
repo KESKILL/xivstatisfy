@@ -1,4 +1,4 @@
-# XIVStatisfy `bêta 1.1`
+# XIVStatisfy `bêta 1.2`
 
 **L'appli de fans pour suivre son personnage de Final Fantasy XIV.** Gratuite, en français et en anglais, pour Windows. En bêta : dis-moi ce qui coince dans les [Issues](https://github.com/KESKILL/xivstatisfy/issues).
 
@@ -30,7 +30,7 @@ le mini cactpot, le carnet de Khloé, un profil avec un niveau de joueur, et des
 Il faut Windows 10 ou 11, Microsoft Edge (ou Chrome) et une connexion internet.
 Le programme n'est pas signé : Windows peut afficher un avertissement « éditeur inconnu ».
 
-**Mettre à jour :** ferme l'appli et lance le nouvel installateur. Réglages, notes et clé sont gardés.
+**Mettre à jour :** l'appli le fait toute seule quand tu l'ouvres, à partir de la bêta 1.2. Depuis la 1.1, lance une fois le nouvel installateur. Réglages, notes et clé sont gardés.
 **Désinstaller :** Paramètres de Windows, Applications.
 **Changer de langue :** dans l'appli, Paramètres, Langue.
 

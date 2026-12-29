@@ -1502,3 +1502,5 @@ input[type="checkbox"]::before { content: ""; width: 12px; height: 12px; backgro
 /* Langue, sur la page d'accueil */
 .lang-pick { display: flex; justify-content: center; gap: 8px; margin: 18px 0; }
 .lang-pick [aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+
+.maj { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; width: min(1180px, 100% - 28px); margin: 14px auto 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--gold); border-radius: 12px; } .maj p { margin: 0; flex: 1 1 220px; } .maj > div { display: flex; gap: 8px; }

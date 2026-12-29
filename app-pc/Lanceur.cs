@@ -1,19 +1,30 @@
 // XIVStatisfy pour Windows : démarre le serveur sans fenêtre noire, ouvre l'appli dans sa propre fenêtre,
 // puis arrête le serveur quand la fenêtre est fermée. Compilé par installer.js avec le compilateur fourni par Windows.
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.Net;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
+using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
 static class Lanceur {
   // Français sur un Windows en français, anglais ailleurs
   static string T(string fr, string en) { return System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr" ? fr : en; }
+#if ESSAI // pour essayer la mise à jour sans toucher à la vraie appli ni à GitHub
+  const int PORT = 8127;
+  const string VERROU = "XIVStatisfyEssai", DERNIERE = "http://127.0.0.1:8098/latest", SOURCE = "http://127.0.0.1:8098/";
+#else
   const int PORT = 8117;
+  const string VERROU = "XIVStatisfyLanceur", DERNIERE = "https://api.github.com/repos/KESKILL/xivstatisfy/releases/latest", SOURCE = "https://github.com/KESKILL/xivstatisfy/releases/download/";
+#endif
   static readonly string Url = "http://localhost:" + PORT + "/";
   static readonly string Dir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
 
@@ -64,8 +75,57 @@ static class Lanceur {
     var p = Process.Start(si); AssignProcessToJobObject(job, p.Handle); return p;
   }
 
-  [STAThread] static void Main() {
-    using (var mx = new Mutex(false, "XIVStatisfyLanceur")) {
+  /* ----- Mise à jour au lancement ----- */
+  // La dernière version vient des publications du projet sur GitHub. Le fichier n'est lancé que si son empreinte est celle que GitHub annonce.
+  // Sans internet, ou au moindre souci, l'appli s'ouvre comme d'habitude.
+  static Version Num(string s) { var m = Regex.Match(s ?? "", @"(\d+)\.(\d+)\.(\d+)"); return m.Success ? new Version(m.Value) : null; }
+  static HttpWebRequest Demande(string u, int ms) { var r = (HttpWebRequest)WebRequest.Create(u); r.UserAgent = "XIVStatisfy"; r.Timeout = ms; r.ReadWriteTimeout = 20000; return r; }
+  static bool MiseAJour() {
+    try {
+      var ici = Num(File.ReadAllText(Path.Combine(Dir, "package.json"))); var note = Path.Combine(Dir, "maj.txt"); if (ici == null) return false;
+      ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072; // TLS 1.2
+      string txt; using (var a = Demande(DERNIERE, 4000).GetResponse()) using (var s = new StreamReader(a.GetResponseStream(), Encoding.UTF8)) txt = s.ReadToEnd();
+      var j = new JavaScriptSerializer { MaxJsonLength = 5000000 }.Deserialize<Dictionary<string, object>>(txt);
+      var tag = j["tag_name"] as string; var neuf = Num(tag); if (neuf == null || neuf <= ici) return false;
+      // Remise à plus tard, ou déjà essayée sans succès : on n'insiste pas avant le lendemain
+      if (File.Exists(note) && File.ReadAllText(note) == tag && (DateTime.Now - File.GetLastWriteTime(note)).TotalHours < 20) return false;
+      foreach (var o in (System.Collections.IEnumerable)j["assets"]) {
+        var f = (Dictionary<string, object>)o; if (f["name"] as string != "XIVStatisfy-Installation.exe") continue;
+        string url = f["browser_download_url"] as string, sha = f.ContainsKey("digest") ? f["digest"] as string : null; long taille = Convert.ToInt64(f["size"]);
+        if (url == null || !url.StartsWith(SOURCE, StringComparison.Ordinal) || sha == null || !Regex.IsMatch(sha, "^sha256:[0-9a-f]{64}$") || taille > 300000000) return false;
+        File.WriteAllText(note, tag);
+        var tmp = Path.Combine(Path.GetTempPath(), "XIVStatisfy-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(tmp); var exe = Path.Combine(tmp, "XIVStatisfy-Installation.exe");
+        if (!Telecharger(url, exe, taille, sha.Substring(7), neuf.Major + "." + neuf.Minor + (neuf.Build > 0 ? "." + neuf.Build : ""))) { try { Directory.Delete(tmp, true); } catch { } return false; }
+        // L'installateur attend la fermeture de ce programme, remplace les fichiers de l'appli, puis la rouvre
+        Process.Start(new ProcessStartInfo(exe, "/mise-a-jour=" + Process.GetCurrentProcess().Id + " \"/dossier=" + Dir + "\"") { UseShellExecute = false }); return true;
+      }
+    } catch { }
+    return false;
+  }
+  static bool Telecharger(string url, string vers, long taille, string sha, string nom) {
+    bool ok = false, stop = false; Color fond = ColorTranslator.FromHtml("#0f1420"), texte = ColorTranslator.FromHtml("#e8ebf3");
+    using (var F = new Form { Text = "XIVStatisfy", ClientSize = new Size(420, 128), BackColor = fond, ForeColor = texte, Font = new Font("Segoe UI", 10), AutoScaleMode = AutoScaleMode.Dpi, AutoScaleDimensions = new SizeF(96, 96), FormBorderStyle = FormBorderStyle.FixedSingle, MaximizeBox = false, MinimizeBox = false, StartPosition = FormStartPosition.CenterScreen, Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) }) {
+      F.Controls.Add(new Label { Text = T("Mise à jour vers la version ", "Updating to version ") + nom + "…", Left = 24, Top = 20, Width = 372, Height = 24 });
+      var bar = new ProgressBar { Left = 24, Top = 52, Width = 372, Height = 8 }; F.Controls.Add(bar);
+      var b = new Button { Text = T("Plus tard", "Later"), Left = 296, Top = 80, Width = 100, Height = 30, FlatStyle = FlatStyle.Flat, BackColor = ColorTranslator.FromHtml("#1b2338"), ForeColor = texte }; b.FlatAppearance.BorderSize = 0; b.Click += (s, e) => F.Close(); F.Controls.Add(b);
+      F.FormClosing += (s, e) => stop = true;
+      var th = new Thread(() => {
+        try {
+          using (var a = Demande(url, 15000).GetResponse()) using (var i = a.GetResponseStream()) using (var o = File.Create(vers)) using (var h = SHA256.Create()) {
+            var t = new byte[65536]; long lu = 0; int n, vu = -1;
+            while (!stop && (n = i.Read(t, 0, t.Length)) > 0) { lu += n; if (lu > taille) break; o.Write(t, 0, n); h.TransformBlock(t, 0, n, null, 0); int p = (int)(lu * 100 / taille); if (p != vu) { vu = p; F.BeginInvoke((Action)(() => bar.Value = Math.Min(100, p))); } }
+            h.TransformFinalBlock(t, 0, 0); ok = !stop && lu == taille && BitConverter.ToString(h.Hash).Replace("-", "").ToLowerInvariant() == sha;
+          }
+        } catch { }
+        try { F.BeginInvoke((Action)F.Close); } catch { }
+      }) { IsBackground = true };
+      F.Shown += (s, e) => th.Start(); Application.Run(F); th.Join(3000);
+    }
+    return ok;
+  }
+
+  [STAThread] static void Main(string[] args) {
+    using (var mx = new Mutex(false, VERROU)) {
       var exe = Browser(); if (exe == null) { Error(T("Il faut Microsoft Edge ou Google Chrome pour afficher l'appli.", "Microsoft Edge or Google Chrome is needed to show the app.")); return; }
       // Déjà ouverte : on montre la fenêtre. En train de se fermer : on attend la fin, puis on démarre normalement.
       var t = DateTime.Now; bool mine = false;
@@ -76,6 +136,7 @@ static class Lanceur {
         if ((DateTime.Now - t).TotalSeconds > 30) { Error(T("L'appli n'a pas fini de se fermer. Réessaie dans un instant.", "The app hasn't finished closing. Try again in a moment.")); return; }
       }
       for (int i = 0; i < 40 && Busy() && Opened() == IntPtr.Zero; i++) Thread.Sleep(250);
+      if (Array.IndexOf(args, "/sans-maj") < 0 && !Busy() && !Ready() && MiseAJour()) { mx.ReleaseMutex(); return; }
       job = CreateJobObject(IntPtr.Zero, null);
       var x = new Ext(); x.B.Flags = 0x2000; SetInformationJobObject(job, 9, ref x, Marshal.SizeOf(x));
       Process srv = null;
