@@ -54,8 +54,12 @@ async function js(code) {
       const o = await js(`guideGo(${JSON.stringify(v)}); await new Promise(r => setTimeout(r, 2000)); return [document.documentElement.scrollWidth - innerWidth, document.getElementById("app").innerText.length]`);
       test("en français, " + v, o[0] <= 0 && o[1] > 80, o.join(" / ")); photo("3-fr-" + v.replace(":", "-"));
     }
-    const n = await js("return navN"); adb("shell", "input", "keyevent", "4"); await dors(2);
-    test("bouton retour du téléphone", await js("return navN") < n);
+    // Trois retours de suite. Le téléphone simulé peut être lent : on attend le changement au lieu de compter les secondes
+    for (let i = 1; i <= 3; i++) {
+      const n = await js("return navN"), t0 = Date.now(); adb("shell", "input", "keyevent", "4");
+      const m = await js(`for (let i = 0; i < 100 && navN >= ${n}; i++) await new Promise(r => setTimeout(r, 100)); return navN`);
+      test("bouton retour du téléphone, " + i, m < n, `${n} → ${m} en ${Date.now() - t0} ms`); await dors(1);
+    }
     await js("localStorage.setItem('essai', 'garde')"); await dors(3);
     adb("shell", "am", "force-stop", PKG); await dors(1); adb("shell", "am", "start", "-n", PKG + "/.MainActivity"); await dors(5);
     test("réglages gardés après fermeture", await js("return localStorage.getItem('essai')") === "garde"); photo("4-rouverte");
