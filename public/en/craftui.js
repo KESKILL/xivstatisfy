@@ -161,7 +161,7 @@ function crParse(text) {
 }
 function crMoreHtml({ c, run }) {
   const m = crMacros(c.seq.filter((_, i) => !run.steps[i].why)), ch = crUi.chance, mi = crUi.min;
-  return `<div class="cr-btns"><button class="ghost small" id="crChance" ${c.seq.length ? "" : "disabled"}>🎲 Test with randomness</button><button class="ghost small" id="crMin" ${run.ok ? "" : "disabled"}>📉 Stats minimum</button>
+  return `<div class="cr-btns"><button class="ghost small" id="crChance" ${c.seq.length ? "" : "disabled"}>🎲 Test with randomness</button><button class="ghost small" id="crMin" ${run.ok ? "" : "disabled"}>📉 Minimum stats</button>
       <button class="ghost small" id="crSave" ${c.seq.length ? "" : "disabled"}>💾 Save the rotation</button><button class="ghost small" id="crImp">📋 Paste a macro</button></div>
     ${ch ? `<p class="small">Over 500 syntheses with random conditions and failures: <b>${ch.ok.toFixed(ch.ok % 1 ? 1 : 0)}%</b> successful${c.r.canHq && !c.r.col ? `, HQ in <b>${Math.round(ch.hq)}%</b> of cases on average` : ""}. <span class="muted">The rotation is played as is, like a macro. An action that needs the Good condition is skipped if it isn't there.</span></p>` : ""}
     ${mi ? `<p class="small">To keep this result, you can go down to <b>${num(mi.cr)}</b> craftsmanship, or <b>${num(mi.co)}</b> control, or <b>${num(mi.cp)}</b> CP. <span class="muted">Only one at a time, food and medicine included.</span></p>` : ""}

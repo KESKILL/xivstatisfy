@@ -24,7 +24,7 @@ const guideView = (g) => g?.theme === "ddvar" ? (/^(sansfond|dd)/.test(g.id) ? "
 // Contenus qui ont un guide (affiché en premier) et des pages d'outil : [nom, pages, contenu, branchement]
 const CONTENT_TOOLS = {
   isle: ["Island Sanctuary", IL_VIEWS, () => isleHtml(), ($t) => bindIsle($t)],
-  eureka: ["Eureka", [["nm", "Notorious monsters"], ["quests", "Quests"], ["logos", "Actions Logos"]], () => eurekaHtml(), ($t) => bindEureka($t)],
+  eureka: ["Eureka", [["nm", "Notorious monsters"], ["quests", "Quests"], ["logos", "Logos Actions"]], () => eurekaHtml(), ($t) => bindEureka($t)],
   bozja: ["Bozja", [["ce", "CE timers"], ["actions", "Lost actions"]], () => bozjaHtml(), ($t) => bindBozja($t)],
   lunule: ["Occult Crescent", [["ce", "Encounters and pots"], ["points", "Spots and quests"], ["jobs", "Phantom jobs"]], () => lunuleHtml(), ($t) => bindLunule($t)],
 };

@@ -473,7 +473,7 @@ function collectionBodyHtml() {
   if (list.secret) chips += `<div class="notice">This collection is private on FFXIV Collect, so the app doesn't know what you already own. You can still browse everything and read the guides. To see your progress, sync it with the FFXIV Collect plugin, or tick your items by hand on their page.</div>`;
   const view = collView();
   const viewToggle = `<div class="picker-row view-toggle"><div class="seg">
-    <button class="${view === "grid" ? "active" : ""}" data-coll-view="grid">▦ Grille</button>
+    <button class="${view === "grid" ? "active" : ""}" data-coll-view="grid">▦ Grid</button>
     <button class="${view === "guide" ? "active" : ""}" data-coll-view="guide">☰ List</button>
   </div></div>`;
   if (state.coll === "achievements" && state.reward) { loadToolData("recompenses"); }
@@ -1005,7 +1005,7 @@ function logsSetupHtml() {
   return `
     <div class="panel setup">
       <h2>Turn on FF Logs analysis</h2>
-      <p class="muted">FF Logs needs a free API key linked to your account. It stays on your PC (in the config.json file) and is never sent anywhere but FF Logs.</p>
+      <p class="muted">FF Logs needs a free API key linked to your account. It stays on your device (in the config.json file) and is never sent anywhere but FF Logs.</p>
       <ol>
         <li>Sign in at <a href="https://www.fflogs.com/api/clients/" target="_blank" rel="noopener">fflogs.com/api/clients</a> (create an FF Logs account if you don't have one).</li>
         <li>Click <b>Create Client</b>. Name: <code>XIVStatisfy</code>. Redirect URL: <code>http://localhost:8080</code>. Leave <b>Public Client</b> unticked.</li>
@@ -1416,7 +1416,7 @@ function openLive(encId, diff, f, title) {
       <button class="ghost" data-shift="-5000">−5 s</button>
       <button class="ghost" data-shift="5000">+5 s</button>
       <button class="ghost" id="liveReset">↺</button>
-      <button class="ghost" id="liveBeep">${live.beep ? "🔔 Bip" : "🔕 Bip"}</button>
+      <button class="ghost" id="liveBeep">${live.beep ? "🔔 Beep" : "🔕 Beep"}</button>
       <button class="ghost" id="liveVoice">${live.voice ? "🗣 Voice" : "🤐 Voice"}</button>
     </div>
     <p class="live__auto small" id="liveAuto" hidden>🔗 ACT connected: the timer starts on pull and resets on its own.</p>
@@ -1504,7 +1504,7 @@ function openLive(encId, diff, f, title) {
   box.querySelectorAll("[data-shift]").forEach((b) => b.addEventListener("click", () => { live.offset += Number(b.dataset.shift); lastIdx = -2; }));
   box.querySelector("#liveBeep").addEventListener("click", (e) => {
     live.beep = !live.beep; localStorage.setItem("liveBeep", live.beep ? "1" : "0");
-    e.target.textContent = live.beep ? "🔔 Bip" : "🔕 Bip";
+    e.target.textContent = live.beep ? "🔔 Beep" : "🔕 Beep";
     if (live.beep) beep();
   });
   box.querySelector("#liveVoice").addEventListener("click", (e) => {
@@ -2717,7 +2717,7 @@ function eventsHtml() {
   return `<p class="muted small">Items from past events often come back at the Moogle Treasure Trove (exchanged for irregular tomestones) or in the store. The months are when the event usually takes place.</p>
     ${groups.map((g) => `<details class="panel relic-line" ${g.soon ? "open" : ""}>
       <summary><span class="relic-title"><b>${esc(g.name)}</b>
-        <span class="muted small">${g.e ? "Habituellement " + g.e[2] : "Date varies"}${g.last ? ` · last held ${g.last}` : ""}</span>
+        <span class="muted small">${g.e ? "Usually " + g.e[2] : "Date varies"}${g.last ? ` · last held ${g.last}` : ""}</span>
         ${g.soon ? `<span class="tag ok">soon / right now</span>` : ""}</span>
         <span class="relic-progress"><b>${g.items.length - g.missing} / ${g.items.length}</b>
           <span class="bar"><span style="width:${pct(g.items.length - g.missing, g.items.length)}%"></span></span></span></summary>
@@ -2920,11 +2920,11 @@ const EUREKA_NMS = [
   [28,2,27,"lightning","Asag","Wandering Opken"],
   [29,2,28,"earth","Surabhi","Pagos Billygoat"],
   [30,2,29,"water","King Arthro","Val Snipper",{"w":"Fog"}],
-  [31,2,30,"earth","Ancestrotaure/Spiritaure","Lab Minotaur"],
+  [31,2,30,"earth","Eldertaur/Mindertaur","Lab Minotaur"],
   [32,2,31,"water","Holy Cow","Elder Buffalo"],
   [33,2,32,"lightning","Hadhayosh","Lesser Void Dragon",{"w":"Thunder"}],
   [34,2,33,"fire","Horus","Void Vouivre",{"w":"Heat Waves"}],
-  [35,2,34,"wind","Archi Angra Mainyu","Gawper"],
+  [35,2,34,"wind","Arch Angra Mainyu","Gawper"],
   [36,2,35,"ice","Copycat Cassie","Ameretat",{"w":"Blizzards"}],
   [37,2,35,"ice","Louhi","Val Corpse",{"fn":1}],
   [38,3,35,"water","Leucosia","Pyros Bhoot",{"fn":1}],
@@ -2935,7 +2935,7 @@ const EUREKA_NMS = [
   [43,3,40,"earth","Grand Duke Batym","Dark Troubadour",{"fn":1}],
   [44,3,41,"lightning","Aetolus","Islandhander"],
   [45,3,42,"fire","Lesath","Bird Eater"],
-  [46,3,43,"fire","Eldthurs","Crabe Pyros"],
+  [46,3,43,"fire","Eldthurs","Pyros Crab"],
   [47,3,44,"water","Iris","Northern Swallow"],
   [48,3,45,"earth","Lamebrix Strikebocks","Illuminati Escapee"],
   [49,3,46,"lightning","Dux","Matanga Castaway",{"w":"Thunder"}],
@@ -3721,7 +3721,7 @@ function bindBozja($tab) {
    Rendu hors de #tab pour que les rafraîchissements des minuteurs ne rechargent pas le site affiché. */
 const LYNN = "https://lynn.pet";
 const LYNN_TOOLS = {
-  eureka: [["/eureka/loadout", "Loadouts Eureka"], ["/eureka/logos", "Actions Logos"], ["/map/hydatos", "BA portal map"], ["/ba", "Loadouts BA"], ["/weather-finder", "Weather finder"]],
+  eureka: [["/eureka/loadout", "Loadouts Eureka"], ["/eureka/logos", "Logos Actions"], ["/map/hydatos", "BA portal map"], ["/ba", "Loadouts BA"], ["/weather-finder", "Weather finder"]],
   bozja: [["/map/bsf", "Southern Front map"], ["/bozja/lostaction", "Lost action info"], ["/forecast/fragments", "Fragment farming schedule"], ["/drs/holster", "Holsters DRS"]],
   lunule: [["/map/northhorn", "Occult Crescent map"], ["/occult/phantomjob", "Phantom jobs"], ["/occult/guide", "Occult Crescent guide"]],
 };

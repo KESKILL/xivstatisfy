@@ -1012,7 +1012,7 @@ function logsSetupHtml() {
   return `
     <div class="panel setup">
       <h2>Activer l'analyse FF Logs</h2>
-      <p class="muted">FF Logs demande une clé d'API gratuite, liée à ton compte. Elle reste sur ton PC (dans le fichier config.json),
+      <p class="muted">FF Logs demande une clé d'API gratuite, liée à ton compte. Elle reste sur ton appareil (dans le fichier config.json),
       elle n'est jamais envoyée ailleurs qu'à FF Logs.</p>
       <ol>
         <li>Connecte-toi sur <a href="https://www.fflogs.com/api/clients/" target="_blank" rel="noopener">fflogs.com/api/clients</a>

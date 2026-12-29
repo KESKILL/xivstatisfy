@@ -1,5 +1,5 @@
 // Service worker : garde l'interface en cache pour qu'elle s'ouvre vite (et hors ligne).
-const CACHE = "xivstatisfy-v191";
+const CACHE = "xivstatisfy-v192";
 const SHELL = ["/", "/index.html", "/style.css", "/reglages.js", "/tools.js", "/images.js", "/subs.js", "/lost.js", "/logos.js", "/points.js", "/craftsim.js", "/craftui.js", "/recolte.js", "/ilesim.js", "/ile.js", "/level.js", "/devises.js", "/assist.js", "/chasse.js", "/ba.js", "/drs.js", "/ft.js", "/ftm.js", "/car.js", "/jobs.js", "/bis.js", "/guides.js", "/donjons.js", "/howto.js", "/looks.js", "/objets.js", "/quetes.js", "/liens.js", "/pano.js", "/anim3d.js", "/effets3d.js", "/modele3d.js", "/modeles.js", "/apercu3d.js", "/alertes.js", "/soir.js", "/amis.js", "/app.js", "/retour.js", "/nav.js", "/anim.js", "/icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
